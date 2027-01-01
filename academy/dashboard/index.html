@@ -34,6 +34,17 @@ h1{font:normal clamp(61px,7vw,93px)/1.1 Georgia,serif;letter-spacing:-.04em;marg
 .panel{background:#fcfdff;box-shadow:0 24px 84px #020b1b52;border-radius:24px;padding:clamp(23px,3.3vw,39px);color:var(--ink);min-width:0}
 h2{font-size:24px;line-height:1.35;letter-spacing:-.025em;margin-bottom:22px}
 .field{display:block;font-weight:600;font-size:15px;margin:0 0 8px}
+#chooseFile{display:grid;justify-items:center;align-content:center;gap:7px;background:#edf5fc;border:1.5px dashed #688ba9;color:#123f68;border-radius:16px;padding:22px 12px;width:100%;min-height:142px}
+#chooseFile:hover,#chooseFile.dragging{background:#e0f1ff;border-color:#123f68}
+#chooseFile.dragging{outline:3px solid #81c8ed}
+#chooseFile strong{font-size:17px}
+#chooseFile bdi{font-size:14px;color:#395774;overflow-wrap:anywhere;max-width:100%}
+#chooseFile svg{width:32px;height:32px}
+#fileHelp{font-size:14px;color:#354e66;margin:12px 0 0}
+details{margin-top:16px}
+summary{cursor:pointer;color:#164b77;font-size:15px;font-weight:600;padding:6px 0}
+summary:focus-visible{outline:3px solid #40aeda;outline-offset:3px}
+details[open] summary{margin-bottom:8px}
 #code,#go,#retry{display:block;border-radius:12px;min-height:52px;padding:12px 16px;width:100%;font-size:1rem}
 #code{background:#f2f6fb;color:#0b2b4b;letter-spacing:.075em;border:1px solid #819ab3}
 #code:focus{background:white}
@@ -79,16 +90,26 @@ html[lang=ar] .eyebrow{font-size:16px}
 </header>
 <main>
  <section>
-  <p class="eyebrow" data-copy="eyebrow">Team training</p>
+  <p class="eyebrow" data-copy="eyebrow">Organizer access</p>
   <h1 data-copy="title">Academy</h1>
-  <p class="intro" data-copy="intro">Use your invitation code to open your team’s programme and send responses to your organizer.</p>
+  <p class="intro" data-copy="intro">Review team responses, manage polls and reply privately to participants.</p>
  </section>
  <section class="panel" aria-labelledby="heading">
-  <h2 id="heading" data-copy="heading">Join your team</h2>
+  <h2 id="heading" data-copy="heading">Open your dashboard</h2>
   <form id="login" autocomplete="off" novalidate>
+   <input type="file" id="accessFile" accept=".html,text/html" hidden>
+   <button id="chooseFile" type="button" disabled aria-describedby="fileHelp status">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M3 19V5a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v3M3 19l3-8h16l-3 8H3Z"/></svg>
+    <strong data-copy="file">Choose your private file</strong>
+    <bdi dir="ltr">Amarox-Academy-Private-Access.html</bdi>
+   </button>
+   <p id="fileHelp" data-copy="fileHelp">You can also drag the file here. Your dashboard will open automatically.</p>
+   <details id="manual">
+   <summary data-copy="manual">Use a code instead</summary>
    <label class="field" for="code" data-copy="label">Private access code</label>
    <input id="code" type="password" required autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="160" dir="ltr" aria-describedby="notice status">
    <button type="submit" id="go" data-copy="go" disabled>Continue</button>
+   </details>
   </form>
   <div id="loading" hidden><progress id="progress" max="100" aria-labelledby="status"></progress></div>
   <p role="status" aria-live="polite" aria-atomic="true" id="status" tabindex="-1"></p>
@@ -96,7 +117,7 @@ html[lang=ar] .eyebrow{font-size:16px}
   <button id="change" type="button" data-copy="change" hidden>Use another code</button>
   <p class="bottom">
    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></svg>
-   <span id="notice" data-copy="notice">The organizer receives check-ins, ratings, surveys, votes, questions, comments, practice scores and activity records. Responses are stored in Sydney, Australia. Keep personal and patient information out of your responses.</span>
+   <span id="notice" data-copy="notice">Only your organizer code is sent to sign in. The file and staff list stay on your device.</span>
   </p>
   <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;margin-top:12px"><a href="/academy/dashboard/" id="choose-role" style="color:#164b77;font-size:15px;font-weight:600" data-copy="choose">Organizer sign-in</a><a id="preview" href="/academy/preview/" data-copy="preview">Private device preview</a></div>
   <noscript>Enable JavaScript to sign in. فعّل جافاسكريبت لتسجيل الدخول.</noscript>
@@ -112,7 +133,8 @@ html[lang=ar] .eyebrow{font-size:16px}
  const native=window.fetch.bind(window);
  const el=id=>document.getElementById(id);
  const input=el('code'), lang=el('lang'), form=el('login'), submit=el('go'), status=el('status'), progress=el('progress');
- const dashboard=/^\/academy\/dashboard\/?$/.test(location.pathname);
+ const dashboard=/^\/academy\/dashboard\/(?:index\.html)?$/.test(location.pathname)||location.pathname==='/academy/dashboard';
+ const picker=el('accessFile'),chooseFile=el('chooseFile'),manual=el('manual');
  if(dashboard)el('choose-role').href='/academy/live/';
  const dictionary={
    choose:dashboard?['Participant sign-in','دخول المشارك']:['Organizer sign-in','دخول المنظّم'],
@@ -120,24 +142,30 @@ html[lang=ar] .eyebrow{font-size:16px}
    title:['Academy','الأكاديمية'],
    intro:dashboard?['Review team responses, manage polls and reply privately to participants.','راجِع ردود الفرق وأدِر استطلاعات الرأي وأجِب عن أسئلة المشاركين على انفراد.']:['Use your invitation code to open your team’s programme and send responses to your organizer.','أدخِل رمز الدعوة لفتح برنامج فريقك وإرسال ردودك إلى المنظّم.'],
    heading:dashboard?['Open your dashboard','افتح لوحة المتابعة']:['Join your team','انضم إلى فريقك'],
+   file:['Choose your private file','اختر ملف الدخول الخاص بك'],
+   fileHelp:['You can also drag the file here. Your dashboard will open automatically.','يمكنك أيضًا سحب الملف إلى هنا. ستفتح لوحة المتابعة تلقائيًا.'],
+   manual:['Use a code instead','الدخول باستخدام الرمز'],
+   wrongFile:['Select Amarox-Academy-Private-Access.html from Downloads. The preview file and ZIP will not work here.','اختر ملف Amarox-Academy-Private-Access.html من التنزيلات. لا يمكن الدخول بملف المعاينة أو الملف المضغوط.'],
+   reading:['Reading your organizer code…','جارٍ قراءة رمز المنظّم…'],
+   wrongRole:['Use the organizer file or code. For a team invitation, select Participant sign-in.','استخدم ملف المنظّم أو رمزه. لدعوة الفريق اختر دخول المشارك.'],
    label:['Private access code','رمز الدخول الخاص'],
    go:['Continue','متابعة'],
    preview:['Private device preview','معاينة خاصة على هذا الجهاز'],
-   notice:['The organizer receives check-ins, ratings, surveys, votes, questions, comments, practice scores and activity records. Responses are stored in Sydney, Australia. Keep personal and patient information out of your responses.','يتلقّى المنظّم تسجيلات الحضور والتقييمات والاستبيانات والأصوات والأسئلة والتعليقات ونتائج التدريب وسجل النشاط. تُخزَّن الردود في سيدني، أستراليا. تجنّب إدراج المعلومات الشخصية أو بيانات المرضى في ردودك.'],
+   notice:['Only your organizer code is sent to sign in. The file and staff list stay on your device. Responses are stored in Sydney, Australia.','يُرسَل رمز المنظّم فقط لتسجيل الدخول. يبقى الملف وقائمة الموظفين على جهازك. تُخزَّن الردود في سيدني، أستراليا.'],
    verify:['Checking your code…','جارٍ التحقّق من الرمز…'],
    lookup:['Checking your access…','جارٍ التحقّق من صلاحية الدخول…'],
    load:['Opening Academy…','جارٍ فتح الأكاديمية…'],
    check:['Verifying the download…','جارٍ التحقّق من الملف…'],
    missing:['Paste your private code to continue.','الصق رمز الدخول الخاص بك للمتابعة.'],
    invalid:['Check your code or ask the organizer for a new one.','تحقّق من الرمز أو اطلب رمزًا جديدًا من المنظّم.'],
-   expired:['Your session ended. Enter your access code again.','انتهت الجلسة. أدخِل رمز الدخول مرة أخرى.'],
+   expired:['Your session ended. Choose your private file again.','انتهت الجلسة. اختر ملف الدخول الخاص بك مرة أخرى.'],
    failed:['The connection was interrupted. Check your internet connection and try again.','انقطع الاتصال. تحقّق من اتصالك بالإنترنت وحاول مرة أخرى.'],
    unavailable:['Academy could not open. Try again or contact your organizer.','تعذّر فتح الأكاديمية. حاول مرة أخرى أو تواصل مع المنظّم.'],
    damaged:['The download could not be verified. Try again.','تعذّر التأكد من سلامة الملف. حاول مرة أخرى.'],
    browser:['Open this page in an up-to-date browser with session storage enabled.','استخدم متصفحًا حديثًا مع تفعيل تخزين الجلسة.'],
    limited:['Please wait a minute, then try again.','انتظر دقيقة ثم أعد المحاولة.'],
    retry:['Try again','أعِد المحاولة'],
-   change:['Use another code','استخدم رمزًا آخر']
+   change:['Sign in again','تسجيل الدخول من جديد']
  };
  const locale=new URLSearchParams(location.search).get('lang');
  let arabic=locale?locale==='ar':/^ar\b/i.test(navigator.language);
@@ -163,7 +191,7 @@ html[lang=ar] .eyebrow{font-size:16px}
  function mode(loading,session=null){
    busy=loading;retrySession=session;
    form.hidden=!!session;
-   input.disabled=submit.disabled=loading;
+   chooseFile.disabled=picker.disabled=input.disabled=submit.disabled=loading;
    el('loading').hidden=!loading;
    el('change').hidden=el('retry').hidden=loading||!session;
    el('preview').hidden=loading;
@@ -277,18 +305,37 @@ html[lang=ar] .eyebrow{font-size:16px}
      flag.textContent='TEST · تجربة';document.body.append(flag);
    },{once:true});
  }
- async function run(session=null){
+ async function verifyOrganizer(user,token){
+   if(user?.role==='organizer'&&user.track===-1&&user.mode==='live')return;
+   try{await api({path:'/api/logout',token,data:{}},AbortSignal.timeout(4000))}catch{}
+   stop('wrongRole');
+ }
+ async function run(session=null,files=null){
    if(busy)return;
-   const code=input.value.trim();input.value='';
-   if(!session&&!code){announce('missing',true);input.focus();return}
+   let code=files?'':input.value.trim();input.value='';
+   if(!session&&!files&&!code){announce('missing',true);manual.open=true;input.focus();return}
    mode(true,session);
    try{
      requireThat(new URL(endpoint).protocol==='https:'&&globalThis.crypto?.subtle&&globalThis.DecompressionStream&&globalThis.AbortSignal?.timeout,'browser');
      try{sessionStorage.setItem('academy.check','1');sessionStorage.removeItem('academy.check')}catch{stop('browser')}
+     if(files){
+       announce('reading');
+       const f=files[0];
+       requireThat(files.length===1&&f&&/\.html$/i.test(f.name)&&f.size>=10240&&f.size<=262144,'wrongFile');
+       // The v4.1 owner template has a fixed block immediately before the roster.
+       // Never execute HTML or read the member records.
+       let header;
+       try{header=await f.slice(8644,8778).text()}catch{stop('wrongFile')}
+       const found=/^const data=\{"organizer":\{"track":-1,"key":"[0-9a-f]{24}","code":"([A-Za-z0-9_-]{43})"\},"members":\[$/.exec(header);
+       requireThat(found,'wrongFile');
+       code=found[1];
+     }
      if(!session){
        announce('verify');
        const login=await (await checked({path:'/api/login',data:{code}})).json();
+       code='';
        requireThat(login&&Object.hasOwn(channel,login.role)&&typeof login.token==='string'&&login.token.length>=24&&login.token.length<=256);
+       await verifyOrganizer(login,login.token);
        session={role:login.role,token:login.token,key:login.key,track:login.track,mode:login.mode};
        sessionStorage.setItem(store(login.role),login.token);
        mode(true,session);
@@ -296,6 +343,7 @@ html[lang=ar] .eyebrow{font-size:16px}
      const {token,role}=session;
      announce('lookup');
      const auth=await (await checked({path:'/api/app',token})).json();
+     await verifyOrganizer(auth,token);
      requireThat(auth&&role===auth.role&&['test','live'].includes(auth.mode),'expired');
      if('mode' in session)requireThat(auth.mode===session.mode&&auth.key===session.key&&auth.track===session.track,'expired');
      const {key,track,label}=auth;
@@ -310,10 +358,10 @@ html[lang=ar] .eyebrow{font-size:16px}
      document.close();
    }catch(err){
      const reason=err.reason||'failed';
-     if(session&&['expired','invalid','browser'].includes(reason)){sessionClear(session.role,session.token);session=null}
+     if(session&&['expired','invalid','browser','wrongRole'].includes(reason)){sessionClear(session.role,session.token);session=null}
      mode(false,session);
      announce(reason,true);
-     if(!session)input.focus();else el('retry').focus();
+     if(!session)(manual.open&&!files?input:chooseFile).focus();else el('retry').focus();
    }
  }
  form.onsubmit=ev=>{ev.preventDefault();void run()};
@@ -323,16 +371,30 @@ html[lang=ar] .eyebrow{font-size:16px}
    mode(true,old);
    try{await api({path:'/api/logout',token:old.token,data:{}},AbortSignal.timeout(4000))}catch{}
    sessionClear(old.role,old.token);
-   mode(false);announce();input.focus();
+   mode(false);announce();chooseFile.focus();
  };
  lang.onclick=()=>{arabic=!arabic;localize()};
  localize();
- if(window.self!==window.top){announce('browser',true);return}
+ if(!dashboard||window.self!==window.top){announce('browser',true);return}
+ chooseFile.onclick=()=>{if(!busy)picker.click()};
+ picker.onchange=()=>{
+   const files=Array.from(picker.files||[]);picker.value='';
+   if(files.length&&!busy&&!form.hidden)void run(null,files);
+ };
+ window.addEventListener('dragover',ev=>{
+   ev.preventDefault();
+   if(!busy&&!form.hidden)chooseFile.classList.add('dragging');
+ });
+ window.addEventListener('dragleave',ev=>{if(!ev.relatedTarget)chooseFile.classList.remove('dragging')});
+ window.addEventListener('drop',ev=>{
+   ev.preventDefault();chooseFile.classList.remove('dragging');
+   if(!busy&&!form.hidden)void run(null,Array.from(ev.dataTransfer?.files||[]));
+ });
  if(location.search||location.hash)history.replaceState(null,'',location.pathname+(arabic?'?lang=ar':''));
  const role=dashboard?'organizer':'participant';
  let saved='';
  try{saved=sessionStorage.getItem(store(role))}catch{}
- submit.disabled=false;
+ mode(false);
  if(saved)void run({role,token:saved});
 })();
 </script>
