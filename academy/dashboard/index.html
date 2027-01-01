@@ -143,7 +143,7 @@ html[lang=ar] .eyebrow{font-size:16px}
    intro:dashboard?['Review team responses, manage polls and reply privately to participants.','راجِع ردود الفرق وأدِر استطلاعات الرأي وأجِب عن أسئلة المشاركين على انفراد.']:['Use your invitation code to open your team’s programme and send responses to your organizer.','أدخِل رمز الدعوة لفتح برنامج فريقك وإرسال ردودك إلى المنظّم.'],
    heading:dashboard?['Open your dashboard','افتح لوحة المتابعة']:['Join your team','انضم إلى فريقك'],
    file:['Choose your private file','اختر ملف الدخول الخاص بك'],
-   fileHelp:['You can also drag the file here. Your dashboard will open automatically.','يمكنك أيضًا سحب الملف إلى هنا. ستفتح لوحة المتابعة تلقائيًا.'],
+   fileHelp:['Choose or drop the file here to open the dashboard with check-in names visible in this tab.','اختر الملف أو اسحبه إلى هنا لفتح لوحة المتابعة مع عرض أسماء الحاضرين في علامة التبويب هذه.'],
    manual:['Use a code instead','الدخول باستخدام الرمز'],
    wrongFile:['Select Amarox-Academy-Private-Access.html from Downloads. The preview file and ZIP will not work here.','اختر ملف Amarox-Academy-Private-Access.html من التنزيلات. لا يمكن الدخول بملف المعاينة أو الملف المضغوط.'],
    reading:['Reading your organizer code…','جارٍ قراءة رمز المنظّم…'],
@@ -248,6 +248,41 @@ html[lang=ar] .eyebrow{font-size:16px}
    }catch{await reader.cancel().catch(()=>{});stop()}
    return source;
  }
+ // Read only the fixed v4.1 data line, after both organizer checks. Never render or run the file.
+ const memberID=value=>typeof value==='string'&&/^AC-[0-9A-F]{10}$/.test(value);
+ async function namesFromFile(file){
+   if(!file)return;
+   try{
+     const line=(await file.slice(8644).text()).split(/\r?\n/,1)[0];
+     if(!line.startsWith('const data={"organizer":{')||!line.endsWith('};'))return;
+     const {members}=JSON.parse(line.slice(11,-1),(k,v)=>['organizer','access','unassigned','code'].includes(k)?undefined:v);
+     if(!Array.isArray(members)||!members.length||members.length>250)return;
+     const names=new Map();
+     for(const {key,name} of members){
+       if(!memberID(key)||names.has(key)||typeof name!=='string'||!name.trim()||name.length>150)return;
+       names.set(key,name.trim());
+     }
+     return names;
+   }catch{return}
+ }
+ // Keep the current dashboard's local JSON import and Hide names control.
+ // Pass a Map by reference once, never as part of a script, request or stored session.
+ function organizerSource(source){
+   const start='const localNames=new Map()';
+   const cell="esc(localNames.get(r.label)||r.label||'—')";
+   const draw="patch($('view'),draw?draw(selected()):'')";
+   if(![start,cell,draw].every(s=>source.includes(s)))return source;
+   return source.replace(start,()=>start+'; window.academy41Setup?.(localNames);')
+     .replace(cell,()=>"esc(r.label||'—')")
+     .replace(draw,()=>draw+`;
+       if(page==='check')for(const cell of $('view').querySelectorAll('td:first-child bdi')){
+         const id=cell.dataset.memberId||cell.textContent;
+         if(!/^AC-[0-9A-F]{10}$/.test(id))continue;
+         cell.dataset.memberId=id;
+         const label=localNames.get(id)||id;
+         if(cell.textContent!==label)cell.textContent=label;
+       }`);
+ }
  function prepare(source,identity){
    const marker='__VERIDIQA_BOOTSTRAP_41__';
    requireThat(/^<!doctype html>/i.test(source)&&source.includes('<head>')&&source.includes('<script>'));
@@ -256,7 +291,10 @@ html[lang=ar] .eyebrow{font-size:16px}
      const {track,key,label}=identity;
      requireThat(source.indexOf(marker)>=0&&source.indexOf(marker)===source.lastIndexOf(marker));
      profile=JSON.stringify({track,key,label}).replace(/[<>&\u2028\u2029]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
-   }else requireThat(!source.includes(marker));
+   }else{
+     requireThat(!source.includes(marker));
+     if(identity.role==='organizer'&&identity.mode==='live')source=organizerSource(source);
+   }
    const nonce=btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(24))));
    const csp=document.querySelector('meta[http-equiv="Content-Security-Policy"]').content.replace("script-src 'unsafe-inline'","script-src 'nonce-"+nonce+"' 'sha256-MMua3W1dKECI3iW/TXB8AayCyTwpaBxvEd2y295S78o=' 'sha256-rvtBmOEhF/J4hx8reJ7ObzGyq7h5ZDjzhxFaDMq8xls='");
    const policies='<head><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><meta http-equiv="Content-Security-Policy" content="'+csp+'">';
@@ -266,7 +304,78 @@ html[lang=ar] .eyebrow{font-size:16px}
      .replace("let ar=/^ar\\b/i.test(navigator.language), page='overview'","let ar="+arabic+", page='overview'");
    return profile?source.replace(marker,()=>profile):source;
  }
- function install(identity,token){
+ function phoneChange(names){
+   const toolbar=el('language');
+   if(!toolbar||typeof HTMLDialogElement==='undefined'||!HTMLDialogElement.prototype.showModal)return;
+   const button=document.createElement('button'),box=document.createElement('dialog');
+   button.type='button';button.id='changePhone';button.hidden=true;
+   button.dataset.msg='Change phone|إتاحة جهاز جديد';
+   button.setAttribute('aria-haspopup','dialog');
+   toolbar.before(button);
+   box.id='phoneBox';box.className='stack';box.setAttribute('aria-labelledby','phoneTitle');
+   box.innerHTML=`
+    <h2 id="phoneTitle" data-msg="Change phone|إتاحة جهاز جديد"></h2>
+    <label><span data-msg="Participant with a linked device|مشارك مرتبط بجهاز"></span>
+     <select id="phoneMember" autocomplete="off" dir="auto"></select></label>
+    <p class="attention" data-msg="Verify the participant’s identity first. After approval, the next person who chooses this name can see the participant’s earlier answers.|تحقّق من هوية المشارك أولًا. بعد الموافقة، سيتمكّن أول شخص يختار هذا الاسم من الاطّلاع على إجابات المشارك السابقة."></p>
+    <label class="row"><input id="phoneVerified" type="checkbox" autocomplete="off" style="width:20px;height:20px;min-height:20px;margin:0">
+     <span data-msg="I verified this participant’s identity.|تحقّقت من هوية هذا المشارك."></span></label>
+    <p id="phoneResult" role="status" aria-live="polite"></p>
+    <div class="row"><button type="button" class="plain" id="phoneCancel" data-msg="Close|إغلاق"></button>
+     <button type="button" id="phoneApprove" class="danger" disabled data-msg="Allow new device|السماح بجهاز جديد"></button></div>`;
+   document.body.append(box);
+   const select=el('phoneMember'),verified=el('phoneVerified'),approve=el('phoneApprove'),close=el('phoneCancel'),result=el('phoneResult');
+   const tr=(en,ar)=>document.documentElement.lang==='ar'?ar:en;
+   let linked=new Set(),waiting=false;
+   function controls(){
+     select.disabled=waiting||!linked.size;
+     verified.disabled=waiting||!linked.has(select.value);
+     approve.disabled=verified.disabled||!verified.checked;
+     close.disabled=waiting;
+   }
+   function populate(){
+     const label=k=>names.has(k)?names.get(k)+' · '+k:k;
+     const keys=[...linked].sort((a,b)=>label(a).localeCompare(label(b)));
+     select.replaceChildren(new Option(keys.length?tr('Choose a participant','اختر مشاركًا'):tr('No devices linked yet','لا توجد أجهزة مرتبطة بعد'),''),...keys.map(k=>new Option(label(k),k)));
+     select.value='';verified.checked=false;controls();
+   }
+   button.onclick=()=>{
+     if(waiting||box.open)return;
+     result.textContent='';populate();box.showModal();
+   };
+   box.oncancel=ev=>{if(waiting)ev.preventDefault()};
+   box.onclose=()=>{select.replaceChildren();verified.checked=false;result.textContent=''};
+   close.onclick=()=>box.close();
+   select.onchange=()=>{verified.checked=false;result.textContent='';controls()};
+   verified.onchange=controls;
+   approve.onclick=async()=>{
+     const key=select.value;
+     if(!box.open||waiting||!verified.checked||!linked.has(key))return;
+     waiting=true;controls();
+     result.textContent=tr('Saving…','جارٍ الحفظ…');
+     try{
+       const res=await window.fetch('/api/operator',{method:'POST',body:JSON.stringify({kind:'release',key})});
+       if(!res.ok)throw Error();
+       linked.delete(key);
+       result.textContent=tr('Approved. Ask the participant to reopen the team link now and select their name.','تمّت الموافقة. اطلب من المشارك فتح رابط الفريق مجددًا الآن واختيار اسمه.');
+     }catch{
+       result.textContent=tr('Could not confirm the change. Refresh the dashboard and check the linked devices before retrying.','تعذّر تأكيد التغيير. حدّث اللوحة وتحقّق من الأجهزة المرتبطة قبل إعادة المحاولة.');
+     }finally{waiting=false;populate()}
+   };
+   return paired=>{
+     if(!Array.isArray(paired))return;
+     const next=new Set(paired.filter(memberID));
+     const changed=next.size!==linked.size||[...next].some(k=>!linked.has(k));
+     linked=next;button.hidden=false;
+     if(box.open&&!waiting&&changed){
+       const id=select.value,confirmed=verified.checked;
+       populate();
+       if(linked.has(id)){select.value=id;verified.checked=confirmed;controls()}
+       else if(id)result.textContent=tr('That device is no longer linked.','لم يعد هذا الجهاز مرتبطًا.');
+     }
+   };
+ }
+ function install(identity,token,directory){
    const {role,track,key}=identity;
    const isMember=role==='participant';
    let ended=false;
@@ -279,6 +388,18 @@ html[lang=ar] .eyebrow{font-size:16px}
    }
    Object.defineProperty(window,'academy41Identity',{value:Object.freeze(identity),configurable:false});
    Object.defineProperty(window,'academy41Exit',{value:exit,configurable:false});
+   let updatePhones,reportNumber=0;
+   if(role==='organizer'&&identity.mode==='live'){
+     Object.defineProperty(window,'academy41Setup',{configurable:true,value:names=>{
+       delete window.academy41Setup;
+       if(directory?.size&&el('localNames')){
+         for(const [id,label] of directory)names.set(id,label);
+         directory.clear();
+         el('localNames').dataset.msg='Hide names|إخفاء الأسماء';
+       }
+       try{updatePhones=phoneChange(names)}catch{}
+     }});
+   }
    window.fetch=async (path,opts={})=>{
      const allowed=isMember?['/api/state','/api/respond','/api/logout']:['/api/operator','/api/logout'];
      if(ended||sessionStorage.getItem(store(role))!==token){
@@ -293,8 +414,15 @@ html[lang=ar] .eyebrow{font-size:16px}
      }
      const payload={path,token};
      if(opts.body!==undefined)payload.data=JSON.parse(opts.body);
+     const number=++reportNumber;
      const result=await api(payload,opts.signal);
      if(result.status===401||path==='/api/logout'&&result.ok)exit();
+     if(updatePhones&&path==='/api/operator'&&result.ok){
+       try{
+         const report=await result.clone().json();
+         if(!ended&&number===reportNumber)updatePhones(report.paired);
+       }catch{}
+     }
      return result;
    };
    addEventListener('pagehide',()=>{document.documentElement.style.visibility='hidden'});
@@ -323,7 +451,7 @@ html[lang=ar] .eyebrow{font-size:16px}
        const f=files[0];
        requireThat(files.length===1&&f&&/\.html$/i.test(f.name)&&f.size>=10240&&f.size<=262144,'wrongFile');
        // The v4.1 owner template has a fixed block immediately before the roster.
-       // Never execute HTML or read the member records.
+       // Only the header is needed to authenticate. No member records are read here.
        let header;
        try{header=await f.slice(8644,8778).text()}catch{stop('wrongFile')}
        const found=/^const data=\{"organizer":\{"track":-1,"key":"[0-9a-f]{24}","code":"([A-Za-z0-9_-]{43})"\},"members":\[$/.exec(header);
@@ -350,12 +478,15 @@ html[lang=ar] .eyebrow{font-size:16px}
      if(role==='participant')requireThat(Number.isInteger(track)&&track>=0&&track<10&&typeof key==='string'&&key.length&&typeof label==='string'&&label.length,'expired');
      const identity={role,mode:auth.mode,key,track,label};
      const source=prepare(await getPayload({...auth,token}),identity);
+     const directory=role==='organizer'&&files?await namesFromFile(files[0]):undefined;
+     files=null;
      requireThat(sessionStorage.getItem(store(role))===token,'expired');
      history.replaceState(null,'',channel[role]+(arabic?'?lang=ar':''));
      document.open();
-     install(identity,token);
+     install(identity,token,directory);
      document.write(source);
      document.close();
+     delete window.academy41Setup;
    }catch(err){
      const reason=err.reason||'failed';
      if(session&&['expired','invalid','browser','wrongRole'].includes(reason)){sessionClear(session.role,session.token);session=null}
