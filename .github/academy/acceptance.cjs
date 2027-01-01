@@ -74,3 +74,108 @@ if(process.env.ACADEMY_SHELL){
     'finish(retryFilm)','sessionTest41','Promise.race([cancelled,response.json()])','/api/respond','/api/state'])assert.ok(html.includes(s),'Missing '+s)
  })
 }
+
+// Exercise the shipping code with an artificial clock. No real requests or records.
+function gateHarness(steps) {
+ const timers=new Map(),calls=[],notices=[]
+ let clock=0,sequence=0
+ const ctx={
+   AbortController, AbortSignal, endpoint:'https://fixture.invalid', current:()=>true,
+   performance:{now:()=>clock},navigator:{onLine:true},listResult:null,
+   dictionary:{network:1,temporary:1,invalid:1,unavailable:1,limited:1,timeout:1,offline:1,expired:1},
+   setTimeout(fn,ms){timers.set(++sequence,{due:clock+ms,fn});return sequence},
+   clearTimeout(id){timers.delete(id)},announce:key=>notices.push(key),
+   native:async (url,opts)=>{
+     assert.ok(url.startsWith('https://fixture.invalid?'))
+     const payload=JSON.parse(opts.body)
+     calls.push({path:payload.path,signal:opts.signal})
+     const step=steps.shift()
+     if(step==='drop')throw new TypeError('Fetch failed')
+     if(step==='hang')return new Promise(()=>{})
+     if(step==='slow')await new Promise(resolve=>ctx.setTimeout(resolve,5600))
+     return {ok:step===200||typeof step==='string',status:typeof step==='string'?200:step,
+       json:async()=>{
+         if(step==='body')return new Promise(()=>{})
+         if(step==='bad')throw new SyntaxError('Invalid reply')
+         return {programme:[{}]}
+       }}
+   }
+ }
+ vm.runInNewContext(part(join,'function failureReason(', 'function announce(')
+   +part(join,'function stop(', 'function selection(')
+   +part(join,'async function api(', 'async function directory('),ctx)
+ async function run(path='/api/directory'){
+   const work=path==='/api/directory'?ctx.readTeamList('fixture'):ctx.checked({path})
+   let ended=false,outcome
+   work.then(()=>{outcome='ok'},e=>{outcome=e.reason}).finally(()=>{ended=true})
+   for(let n=0;n<12;n++){
+     await new Promise(resolve=>setImmediate(resolve))
+     if(ended)break
+     assert.ok(timers.size,'request has no deadline')
+     const [id,{fn,due}]=[...timers].sort((a,b)=>a[1].due-b[1].due)[0]
+     timers.delete(id);clock=due;fn()
+   }
+   assert.ok(ended,'a response or a timeout is required')
+   assert.equal(timers.size,0,'unexpected pending timer')
+   return {outcome,clock,calls,notices}
+ }
+ return {run,ctx}
+}
+test('An ordinary directory lookup requires only one call and no delay',async()=>{
+ const {outcome,clock,calls}=await gateHarness([200]).run()
+ assert.equal(outcome,'ok')
+ assert.equal(clock,0)
+ assert.equal(calls.length,1)
+})
+test('A temporary read failure can recover with just one extra request',async()=>{
+ for(const step of ['drop',502,503,504,'hang','body']){
+  const {outcome,clock,calls}=await gateHarness([step,200]).run()
+  assert.equal(outcome,'ok')
+  assert.equal(calls.length,2)
+  assert.ok(calls.every(c=>c.path==='/api/directory'&&c.signal.aborted))
+  assert.ok(clock<5000)
+ }
+})
+test('The total deadline includes a stalled response body and cancels outstanding reads',async()=>{
+ const {outcome,clock,calls,notices}=await gateHarness(['body','hang']).run()
+ assert.equal(outcome,'timeout')
+ assert.equal(clock,10000)
+ assert.equal(calls.length,2)
+ assert.ok(calls.every(c=>c.signal.aborted))
+ assert.deepEqual(notices,['slow','retrying'])
+})
+test('No repeat after invitation denial, throttling or an unreadable reply',async()=>{
+ for(const [code,reason] of [[401,'invalid'],[410,'invalid'],[403,'unavailable'],[429,'limited'],['bad','response']]){
+   const {outcome,calls}=await gateHarness([code]).run()
+   assert.equal(outcome,reason)
+   assert.equal(calls.length,1)
+ }
+})
+test('Failed joins and responses are never automatically submitted twice',async()=>{
+ for(const path of ['/api/join','/api/respond']){
+   const {outcome,calls}=await gateHarness(['drop',200]).run(path)
+   assert.equal(outcome,'network')
+   assert.deepEqual(calls.map(c=>c.path),[path])
+ }
+})
+test('Offline indication stops automatic retries and is separate from a service failure',async()=>{
+ const h=gateHarness(['drop'])
+ h.ctx.navigator.onLine=false
+ const {outcome,calls}=await h.run()
+ assert.equal(outcome,'offline')
+ assert.equal(calls.length,1)
+ const down=await gateHarness([503,503]).run()
+ assert.equal(down.outcome,'temporary')
+ assert.equal(down.calls.length,2)
+})
+test('A slow success survives an overlapping failed retry, but access denial stops both',async()=>{
+ for(const step of [429,'bad',503]){
+   const {outcome,calls,clock}=await gateHarness(['slow',step]).run()
+   assert.equal(outcome,'ok')
+   assert.equal(clock,5600)
+   assert.equal(calls.length,2)
+ }
+ const denied=await gateHarness(['hang',401]).run()
+ assert.equal(denied.outcome,'invalid')
+ assert.ok(denied.calls.every(c=>c.signal.aborted))
+})

@@ -109,6 +109,10 @@ html[lang=ar] h2{font-size:22px}
 #gate summary{cursor:pointer;line-height:1.4;padding-block:12px}
 #gate .bottom{margin:0 0 6px}
 #gate #recovery a{color:#174e78;display:block;font-weight:600;font-size:15px;margin-top:10px;line-height:1.5}
+#gate #personalFallback{color:#174e78;font-weight:600;font-size:15px;text-underline-offset:3px}
+#gate #personalFallback:not([hidden]){display:flex;align-items:center;min-height:44px;margin-top:6px}
+#gate #attemptInfo{font-size:13px;color:#516479;font-variant-numeric:tabular-nums;margin-top:5px}
+#gate #attemptInfo:empty{display:none}
 #gate select{font-size:16px;max-width:100%;min-height:46px}
 #gate :is(input,select,button){touch-action:manipulation}
 #gate .intro{font-size:17px;line-height:1.45}
@@ -244,7 +248,9 @@ html[dir=rtl] #viewer .av-arrow{right:auto;left:15px}
   </form>
   <div id="loading" hidden><progress id="progress" max="100" aria-labelledby="status"></progress></div>
   <p role="status" aria-live="polite" aria-atomic="true" id="status" tabindex="-1"></p>
+  <p id="attemptInfo"></p>
   <button id="retry" type="button" data-copy="retry" hidden>Try again</button>
+  <a id="personalFallback" href="/academy/live/" target="_blank" rel="noopener noreferrer" data-copy="personal" hidden></a>
   <button id="change" type="button" data-copy="change" hidden>Choose another name</button>
   <button type="button" id="quick" data-copy="quick" hidden></button>
   <div class="footer"><button id="share" type="button" hidden data-copy="share"></button>
@@ -314,13 +320,34 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
    lookup:['Checking your access…','جارٍ التحقّق من صلاحية الدخول…'],
    load:['Opening Academy…','جارٍ فتح الأكاديمية…'],
    check:['Verifying the download…','جارٍ التحقّق من الملف…'],
-   failed:['The connection was interrupted. Check your internet connection and try again.','انقطع الاتصال. تحقّق من اتصالك بالإنترنت وحاول مرة أخرى.'],
+   failed:['Academy could not complete this step. Try again or contact your organizer.','لم تتمكّن الأكاديمية من إكمال هذه الخطوة. أعد المحاولة أو تواصل مع المنظّم.'],
+   slow:['The team list is taking longer than usual. Keep this tab open.','يستغرق فتح قائمة الفرق وقتًا أطول من المعتاد. أبقِ هذه الصفحة مفتوحة.'],
+   retrying:['Still waiting for the team list. Retrying once…','ما زلنا ننتظر قائمة الفرق. نحاول مرة أخرى تلقائيًا…'],
+   offline:['Your browser reports it is offline. Reconnect and try again.','يشير المتصفح إلى عدم الاتصال بالشبكة. أعد الاتصال ثم حاول مرة أخرى.'],
+   timeout:['Academy took too long to respond. Try again in this tab.','تأخرت استجابة الأكاديمية. أعد المحاولة من هذه الصفحة.'],
+   network:['This page opened, but it could not reach the Academy service. Try again or switch networks.','فُتحت الصفحة، لكن تعذّر الاتصال بخدمة الأكاديمية. أعد المحاولة أو جرّب شبكة أخرى.'],
+   response:['Academy sent an unreadable reply. Try again or contact your organizer.','تعذّرت قراءة ردّ الأكاديمية. أعد المحاولة أو تواصل مع المنظّم.'],
+   temporary:['The Academy service is temporarily unavailable. Try again shortly.','خدمة الأكاديمية غير متاحة مؤقتًا. أعد المحاولة بعد قليل.'],
    unavailable:['Academy could not open. Try again or contact your organizer.','تعذّر فتح الأكاديمية. حاول مرة أخرى أو تواصل مع المنظّم.'],
    damaged:['The download could not be verified. Try again.','تعذّر التأكد من سلامة الملف. حاول مرة أخرى.'],
    limited:['Please wait a minute, then try again.','انتظر دقيقة ثم أعد المحاولة.'],
    retry:['Try again','أعِد المحاولة'],
  };
  const t=id=>dictionary[id][arabic?1:0];
+ let listResult=null;
+ function listDetails(){
+   const info=el('attemptInfo');
+   if(!listResult){info.textContent='';return}
+   const {count,seconds}=listResult;
+   info.textContent=arabic?'قائمة الفرق · '+(count===1?'محاولة واحدة':'محاولتان')+' · '+seconds+' ث':
+     'Team list · '+count+(count===1?' attempt':' attempts')+' · '+seconds+' s';
+ }
+ function failureReason(err){
+   if(err?.reason&&Object.prototype.hasOwnProperty.call(dictionary,err.reason))return err.reason;
+   if(err?.name==='TimeoutError'||err?.name==='AbortError')return 'timeout';
+   if(err?.name==='SyntaxError')return 'response';
+   return 'failed';
+ }
  function announce(key='',failed=false,value=null){
    state=key;pct=value;
    status.classList.toggle('fail',failed);el('quick').hidden=!people.size||busy||guestMode||!failed;
@@ -333,6 +360,8 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
    document.title=t('heading')+' · Veridiqa';
    lang.lang=arabic?'en':'ar';lang.dir=arabic?'ltr':'rtl';
    lang.textContent=arabic?'English':'العربية';
+   el('personalFallback').href='/academy/live/'+(arabic?'?lang=ar':'');
+   listDetails();
    document.querySelectorAll('[data-copy]').forEach(n=>n.textContent=t(n.dataset.copy));
    fields();if(viewLanguage)viewLanguage(arabic,t(role==='participant'?'guest':role));
    if(!el('recovery').hidden)el('heading').textContent=t('access')
@@ -416,23 +445,91 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
  }
  async function api(payload,signal){
    const res=await native(endpoint+'?forceFunctionRegion=ap-southeast-2',{method:'POST',credentials:'omit',mode:'cors',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',
-     headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:signal||AbortSignal.timeout(payload.path==='/api/directory'?11000:payload.path==='/api/join'?16000:35000)});
+     headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:signal||AbortSignal.timeout(payload.path==='/api/join'?16000:35000)});
    return res;
  }
  async function isBound(response){
    if(response.status!==409)return false;
    try{return (await response.clone().json()).error==='DEVICE_BOUND'}catch{return false}
  }
- async function checked(payload){
+ async function checked(payload,signal){
    requireThat(current(),'expired');
-   const res=await api(payload);
+   let res;
+   try{res=await api(payload,signal)}
+   catch(err){
+     if(navigator.onLine===false)stop('offline');
+     if(err?.name==='TypeError')stop('network');
+     throw err;
+   }
    requireThat(current(),'expired');
    if(res.status===429)stop('limited');
+   if(payload.path==='/api/directory'){
+     if(res.status===401||res.status===410)stop('invalid');
+     if([408,502,503,504].includes(res.status))stop('temporary');
+     if(!res.ok)stop('unavailable');
+     return res;
+   }
    if(await isBound(res))stop('bound');
    if(res.status===403&&payload.path==='/api/join')stop('reassigned')
-   if([400,401,403,404,410].includes(res.status))stop(payload.path==='/api/directory'?'invalid':'expired');
+   if([400,401,403,404,410].includes(res.status))stop('expired');
    if(!res.ok)stop('unavailable');
    return res;
+ }
+ // Only the read-only team list can be retried. Both reads share one deadline,
+ // including the response body. A slow first read may still finish first.
+ async function readTeamList(ticket){
+   const controller=new AbortController(),started=performance.now();
+   let count=0,pending=0,done=false,slowTimer,retryTimer,deadline,priorError;
+   try{
+     return await new Promise((resolve,reject)=>{
+       function finish(error,value){
+         if(done)return;
+         done=true;
+         if(error)reject(error);else resolve(value);
+       }
+       function fail(reason){finish(Object.assign(new Error('Team list'),{reason}))}
+       async function attempt(){
+         if(done||count>=2)return;
+         if(!current())return fail('expired');
+         if(count&&navigator.onLine===false)return fail('offline');
+         count++;pending++;
+         if(count===2){clearTimeout(slowTimer);announce('retrying')}
+         try{
+           const response=await checked({path:'/api/directory',mobile:true,data:{ticket}},controller.signal);
+           const data=await response.json();
+           if(!current())return fail('expired');
+           if(!data||!Array.isArray(data.programme)||!data.programme.length)stop('response');
+           finish(null,data);
+         }catch(err){
+           if(done)return;
+           pending--;
+           const reason=err?.name==='TypeError'?(navigator.onLine===false?'offline':'network'):failureReason(err);
+           // A failure in an overlapping read must not cancel a healthy one.
+           // An invalid invitation or a changed session always ends both reads.
+           if(pending&&!['invalid','expired','bound','browser'].includes(reason)){
+             priorError=reason;
+             return;
+           }
+           if(priorError==='limited'&&!['invalid','expired'].includes(reason))return fail('limited');
+           if(!['network','temporary','timeout'].includes(reason))return fail(reason);
+           if(count===1){
+             clearTimeout(retryTimer);
+             retryTimer=setTimeout(attempt,350+Math.random()*250);
+           }else if(!pending)fail(reason);
+         }
+       }
+       slowTimer=setTimeout(()=>{if(!done&&current())announce('slow')},2200);
+       retryTimer=setTimeout(attempt,4500+Math.random()*350);
+       deadline=setTimeout(()=>fail(navigator.onLine===false?'offline':priorError||'timeout'),10000);
+       void attempt();
+     });
+   }catch(err){
+     listResult={count,seconds:((performance.now()-started)/1000).toFixed(1)};
+     throw err;
+   }finally{
+     clearTimeout(slowTimer);clearTimeout(retryTimer);clearTimeout(deadline);
+     controller.abort();
+   }
  }
  async function directory(){
    const bytes=decode(invitation);
@@ -440,7 +537,7 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
    ticket=encode(await sha(bytes));
    scope=encode(await sha(decode(ticket)));
    deviceSlot=namespace+'device.'+scope;
-   const data=await (await checked({path:'/api/directory',mobile:true,data:{ticket}})).json();
+   const data=await readTeamList(ticket);
    programme=Array.isArray(data.programme)?data.programme:[];
    requireThat(programme.length>0,'unavailable');
    const {sealed,mode}=data;
@@ -656,7 +753,7 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
      document.close();
    }catch(err){
      if(replaced)return;
-     const reason=err.reason||'failed';
+     const reason=failureReason(err);
      if(session&&['expired','invalid','browser','bound'].includes(reason)){forget(session.token);session=null}
      mode(false,session);
      if(!session&&reason==='expired'&&people.get(selected.key)?.tracks.includes(selected.track)){
@@ -667,6 +764,7 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
  }
  async function init(){
    if(busy||replaced)return;
+   listResult=null;listDetails();el('personalFallback').hidden=true;
    mode(true);announce('verify');
    try{
      requireThat(window.self===window.top&&onEntry&&cleared&&new URL(endpoint).protocol==='https:'&&globalThis.crypto?.subtle,'browser');
@@ -689,9 +787,10 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
      if(session)await run(session);
    }catch(err){
      if(replaced)return;
-     const reason=err.reason||'failed';
+     const reason=failureReason(err);
      if(reason==='invalid'){el('recovery').hidden=false;el('heading').textContent=t('access');forget();try{tab.removeItem(linkKey)}catch{}}
      mode(false,null,!['invalid','browser'].includes(reason));announce(reason,true);
+     if(listResult&&reason!=='invalid'){listDetails();el('personalFallback').hidden=false}
    }
  }
 function showViewer(root,rows,track,role,label,arabic,onClose){
