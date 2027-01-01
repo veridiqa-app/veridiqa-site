@@ -31,6 +31,31 @@ test('Government appears first in the picker and in multi-team view, with stable
  assert.match(join,/guestMode=role!=='participant'\|\|gov\|\|empty/)
  assert.doesNotMatch(part(join,'function showViewer','const roleButtons'),/\bfetch\s*\(|\/api\/|\.token\b/)
 })
+test('Only public role and team labels become interactive while the directory is pending',()=>{
+ const element=()=>({value:'',hidden:false,disabled:false,dataset:{},setAttribute(){}})
+ const nodes=new Map()
+ const el=id=>{if(!nodes.has(id))nodes.set(id,element());return nodes.get(id)}
+ const team=el('team'),nameField=el('name'),submit=el('go'),roleButtons=Array.from({length:4},element)
+ const ctx={team,el,nameField,submit,roleButtons,people:new Map(),programme:[],role:'participant',
+   status:{classList:{contains:()=>false}},eventMode:'',busy:true,choosingTeam:true,
+   t:key=>key,guestMode:false,selection:()=>null}
+ vm.runInNewContext(part(join,'function ready()', 'function names(')
+    +part(join,'function updateForm()', 'function viewSessions()'),ctx)
+ for(const role of ['participant','guest','manager','organizer']){
+   ctx.role=role
+   for(const value of ['','0','8','2']){
+     team.value=value
+     ctx.ready()
+     assert.ok(!team.disabled&&roleButtons.every(b=>!b.disabled))
+     assert.ok(nameField.disabled&&submit.disabled&&el('share').hidden&&el('quick').hidden)
+   }
+ }
+ ctx.choosingTeam=false
+ ctx.ready()
+ assert.ok(team.disabled&&submit.disabled&&roleButtons.every(b=>b.disabled))
+ assert.match(join,/if\(!saved\(\)&&!people\.size\)/)
+ assert.match(join,/choosingTeam=false;eventMode=mode;people=roster;fields\(\)/)
+})
 test('Viewing Government does not change the selected role or suppress the next name picker',()=>{
  let namesRefreshed=0
  const ctx={team:{value:'8'},role:'participant',announce(){},names(){namesRefreshed++},fields(){}}

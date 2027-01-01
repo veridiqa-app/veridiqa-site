@@ -334,7 +334,7 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
    retry:['Try again','أعِد المحاولة'],
  };
  const t=id=>dictionary[id][arabic?1:0];
- let listResult=null;
+ let listResult=null,choosingTeam=false;
  function listDetails(){
    const info=el('attemptInfo');
    if(!listResult){info.textContent='';return}
@@ -375,15 +375,15 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
  }
  function ready(){
    const selected=selection();
-   team.disabled=busy||!people.size;
-   nameField.disabled=team.disabled||team.value==='';
+   team.disabled=!choosingTeam&&(busy||!people.size);
+   nameField.disabled=busy||team.disabled||team.value==='';
    submit.disabled=busy||!selected;
    el('chosen').textContent=selected?t('confirm')+people.get(selected.key).name:'';
    updateForm();
  }
  function names(preserve=''){
    const active=team.value!=='';
-   nameField.replaceChildren(new Option(t(active?'selectName':'first'),''));
+   nameField.replaceChildren(new Option(t(active?(choosingTeam?'verify':'selectName'):'first'),''));
    if(active){
      const list=[...people.values()].filter(person=>person.tracks.includes(Number(team.value)));
      list.sort((a,b)=>a.name.localeCompare(b.name,arabic?'ar':'en'));
@@ -399,7 +399,7 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
    team.replaceChildren(new Option(t('selectTeam'),''));
    if(role!=='participant')team.add(new Option(t('all'),'-1'))
    for(const index of trackOrder){
-     if(programme.some(s=>s.line===index)||[...people.values()].some(person=>person.tracks.includes(index)))team.add(new Option(teams[index][arabic?1:0],String(index)));
+     if(choosingTeam||programme.some(s=>s.line===index)||[...people.values()].some(person=>person.tracks.includes(index)))team.add(new Option(teams[index][arabic?1:0],String(index)));
    }
    team.value=track;names(key);
  }
@@ -561,7 +561,7 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
      }
    }catch{stop('invalid')}
    requireThat(current(),'expired');
-   eventMode=mode;people=roster;fields();
+   choosingTeam=false;eventMode=mode;people=roster;fields();
  }
  function getDevice(create=false){
    try{
@@ -783,12 +783,20 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
        incoming='';invitation=tab.getItem(linkKey)||'';
      }catch{stop('browser')}
      requireThat(invitationPattern.test(invitation),'invalid');
+     // The existing role and team labels are part of this document. Let a new
+     // visitor pick them while the protected directory loads. Never expose
+     // names, schedules, sharing or submission until authorization completes.
+     if(!saved()&&!people.size){
+       choosingTeam=true;fields();form.hidden=false;
+       el('loading').hidden=true;announce();
+     }
      await directory();
      const session=saved();
      mode(false);announce();
      if(session)await run(session);
    }catch(err){
      if(replaced)return;
+     choosingTeam=false;
      const reason=failureReason(err);
      if(reason==='invalid'){el('recovery').hidden=false;el('heading').textContent=t('access');forget();try{tab.removeItem(linkKey)}catch{}}
      mode(false,null,!['invalid','browser'].includes(reason));announce(reason,true);
@@ -942,8 +950,8 @@ function showViewer(root,rows,track,role,label,arabic,onClose){
  let role='participant',programme=[],viewLanguage,guestMode=false
  const main=document.querySelector('main')
  function roleSet(next){
-   if(busy)return
-   role=next;announce()
+   if(busy&&!choosingTeam)return
+   role=next;if(!choosingTeam)announce()
    if(role==='participant'&&['-1','8'].includes(team.value))team.value=''
    if(role!=='participant'&&team.value==='')team.value='-1'
    nameField.value='';fields()
@@ -951,10 +959,10 @@ function showViewer(root,rows,track,role,label,arabic,onClose){
  }
  roleButtons.forEach(b=>b.onclick=()=>roleSet(b.dataset.copy))
  function updateForm(){
-   const gov=team.value==='8',empty=team.value!==''&&![...people.values()].some(p=>p.tracks.includes(Number(team.value)))
+   const gov=team.value==='8',empty=!choosingTeam&&team.value!==''&&![...people.values()].some(p=>p.tracks.includes(Number(team.value)))
    guestMode=role!=='participant'||gov||empty
    const r=guestMode&&role==='participant'?'guest':role
-   roleButtons.forEach(b=>{b.disabled=busy;b.setAttribute('aria-pressed',String(b.dataset.copy===r))})
+   roleButtons.forEach(b=>{b.disabled=busy&&!choosingTeam;b.setAttribute('aria-pressed',String(b.dataset.copy===r))})
    el('displayLabel').hidden=el('guestName').hidden=!guestMode
    nameField.hidden=el('nameLabel').hidden=guestMode
    nameField.disabled=nameField.disabled||guestMode
