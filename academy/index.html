@@ -172,7 +172,7 @@ html[lang=ar] .eyebrow{font-size:16px}
    try{if(sessionStorage.getItem(store(role))===token)sessionStorage.removeItem(store(role))}catch{}
  }
  async function api(payload,signal){
-   const res=await native(endpoint,{method:'POST',credentials:'omit',mode:'cors',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',
+   const res=await native(endpoint+'?forceFunctionRegion=ap-southeast-2',{method:'POST',credentials:'omit',mode:'cors',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',
      headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:signal||AbortSignal.timeout(45000)});
    return res;
  }
@@ -192,7 +192,7 @@ html[lang=ar] .eyebrow{font-size:16px}
      while(cursor<m.parts&&!failed){
        const index=cursor++;
        try{
-         const res=await checked({path:'/api/asset',token:auth.token,index});
+         const res=await checked({path:'/api/asset',token:auth.token,index,mobile:true});
          const chunk=await res.arrayBuffer();
          if(failed)return;
          total+=chunk.byteLength;
@@ -251,6 +251,15 @@ html[lang=ar] .eyebrow{font-size:16px}
    }
    Object.defineProperty(window,'academy41Identity',{value:Object.freeze(identity),configurable:false});
    Object.defineProperty(window,'academy41Exit',{value:exit,configurable:false});
+   Object.defineProperty(window,'academyMobileAsset',{value:async index=>{
+     if(ended||!Number.isInteger(index)||!(isMember&&sessionStorage.getItem(store(role))===token))throw Error('Sign in')
+     const result=await checked({path:'/api/media',token,index,mobile:true})
+     const buffer=await result.arrayBuffer()
+     if(ended||!(isMember&&sessionStorage.getItem(store(role))===token))throw Error('Session changed')
+     return buffer
+   }})
+   
+   let reading=null
    window.fetch=async (path,opts={})=>{
      const allowed=isMember?['/api/state','/api/respond','/api/logout']:['/api/operator','/api/logout'];
      if(ended||sessionStorage.getItem(store(role))!==token){
@@ -265,7 +274,19 @@ html[lang=ar] .eyebrow{font-size:16px}
      }
      const payload={path,token};
      if(opts.body!==undefined)payload.data=JSON.parse(opts.body);
-     const result=await api(payload,opts.signal);
+     let result
+     if(path==='/api/state'){
+       if(!reading){
+         const task=api(payload,AbortSignal.timeout(8000))
+         reading=task
+         task.then(()=>{if(reading===task)reading=null},()=>{if(reading===task)reading=null})
+       }
+       result=(await reading).clone()
+       if(opts.signal?.aborted)throw new DOMException('Cancelled','AbortError')
+     }else{
+       if(path!=='/api/respond'||payload.data?.kind!=='activity')reading=null
+       result=await api(payload,opts.signal)
+     }
      if(result.status===401||path==='/api/logout'&&result.ok)exit();
      return result;
    };
@@ -295,7 +316,7 @@ html[lang=ar] .eyebrow{font-size:16px}
      }
      const {token,role}=session;
      announce('lookup');
-     const auth=await (await checked({path:'/api/app',token})).json();
+     const auth=await (await checked({path:'/api/app',token,mobile:true})).json();
      requireThat(auth&&role===auth.role&&['test','live'].includes(auth.mode),'expired');
      if('mode' in session)requireThat(auth.mode===session.mode&&auth.key===session.key&&auth.track===session.track,'expired');
      const {key,track,label}=auth;
