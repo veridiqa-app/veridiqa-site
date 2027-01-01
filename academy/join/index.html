@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#07182d">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' blob: data:; script-src 'unsafe-inline'; connect-src https://veridiqa.net/academy/join/welcome/ https://jsroktftnrdxeynqpbue.supabase.co/functions/v1/amarox-academy-2027; frame-src 'none'; img-src blob: data:; font-src blob: data:; media-src blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' blob: data:; script-src 'unsafe-inline'; worker-src https://veridiqa.net/academy/join/fast.js; connect-src https://veridiqa.net/academy/join/welcome/ https://jsroktftnrdxeynqpbue.supabase.co/functions/v1/amarox-academy-2027; frame-src 'none'; img-src blob: data:; font-src blob: data:; media-src blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="preconnect" href="https://jsroktftnrdxeynqpbue.supabase.co" crossorigin>
 <link rel="icon" href="data:,">
 <title>Amarox Academy · Team invitation</title>
@@ -307,6 +307,52 @@ html[dir=rtl] #viewer .av-arrow{right:auto;left:15px}
 #viewer .av-top{flex-wrap:wrap;row-gap:0}#viewer .av-identity{min-width:0;overflow-wrap:anywhere}#viewer .av-top button{padding-block:6px}
 
 #viewer{padding-inline:18px} .finderBox #filterPerson{margin:0} #gate .panel:has(#login[hidden]){padding-block:14px} #gate .entryCol:has(#login[hidden]) :is(#roles,.programmeCard,.toolsGrid){display:none} #gate .entryCol:has(#login[hidden]) #amxDash{display:none} #gate #go:not([hidden]){display:flex}
+#rememberRow{display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer;font-size:14px;line-height:1.3;color:#153d63;margin-top:6px}
+#rememberRow #rememberDevice{width:19px;height:19px;min-height:0;margin:0;flex:none;cursor:pointer;accent-color:#1155a8}
+#gate .entryCol{gap:12px}
+.academyActions{display:grid;grid-template-columns:1.12fr 1fr 1fr;gap:8px}
+#gate .academyActions button{display:flex;align-items:center;justify-content:center;gap:6px;line-height:1.15;border:1px solid #507ba4;background:linear-gradient(#163f69,#10345b);color:#f7fbff;min-height:51px;font-size:15px;font-weight:700;min-width:0;padding:5px;border-radius:15px}
+#gate .academyActions button:first-child{background:linear-gradient(135deg,#104f98,#1365ae);border-color:#277fc2}
+#gate .academyActions #engage{background:linear-gradient(125deg,#ffe7b7,#ffd47c);color:#0b2441;border-color:#e5ba67}
+#gate :is(.academyActions,.slot,.weekStrip) button:hover{filter:brightness(1.09)}
+#gate #roles{grid-template-columns:1fr 1fr}
+#gate #roles button{background:#e5eef9;color:#12375a;font-size:15px}
+#gate #roles button[aria-pressed=true]{color:white;background:#134f91}
+#roleBox[open]{margin:auto}
+#roleBox button{margin-top:7px}#roleBox .boxHeader button{margin:0}
+#roleBox #peopleList{width:100%}
+#chooseNext{display:flex;gap:4px;align-items:center;justify-content:space-between;color:#103e76;font-size:14px;font-weight:650}
+#chooseNext button{min-height:36px;padding:0 6px;text-decoration:underline;color:inherit}
+#gate #passBtn{background:#dbf3eb;color:#076350}
+#gate #datesBar .datesHead{display:flex;justify-content:space-between;align-items:center;font-weight:650;font-size:16px;min-height:38px}
+#datesBar .datesHead button{font-size:14px;color:#bee0ff;min-height:38px}
+.weekStrip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity}
+.weekStrip button{flex:1;min-width:66px;display:grid;gap:2px;justify-items:center;padding:6px 5px;background:#112c50;border:1px solid #345174;min-height:60px;border-radius:14px;color:#e6f1ff;font-weight:650;font-size:13px;scroll-snap-align:start}
+.weekStrip b{font-size:21px;line-height:1.1}
+.weekStrip button.next{background:#ffdb93;color:#0c2342}
+#gate .entryCol:has(#login[hidden]) :is(.academyActions,#datesBar,.beforeMore){display:none}
+#gate .beforeMore{display:grid;gap:13px}
+#gate .beforeMore button{display:flex;align-items:center;justify-content:center;gap:9px;background:#173658;border:1px solid #436c91;border-radius:12px;min-height:45px;font-size:15px;font-weight:650;padding:4px 10px}
+#gate .beforeMore .ask{justify-content:space-between;background:linear-gradient(120deg,#19375b,#252d54);border-radius:28px;padding-inline:19px}
+#gate .beforeMore .ask span+span{font-size:14px;font-weight:400}
+#gate .beforeMore svg{color:#ffd68c}
+@media(max-width:960px){
+ #gate .academyActions button{font-size:13px;gap:4px}
+ #gate .academyActions svg{width:17px;height:17px}
+}
+@media(max-width:800px){
+ #gate .entryCol{gap:9px}
+ #gate .academyActions{gap:6px}
+ #gate .academyActions button{min-height:49px}
+}
+@media(max-width:460px){
+ #gate .academyActions button{padding:5px 2px;font-size:13px;flex-direction:column;gap:2px}
+ #gate .academyActions svg{width:17px;height:17px}
+ #gate .slot button{font-size:13px}
+}
+@media(max-width:365px){
+ #gate .academyActions button{font-size:12px}
+}
 </style></head><body><noscript>Enable JavaScript to open Academy. فعّل جافاسكريبت لفتح الأكاديمية.</noscript>
 <div id="gate">
 <div class="amxTop">
@@ -372,6 +418,7 @@ html[dir=rtl] #viewer .av-arrow{right:auto;left:15px}
   
   <form id="login" autocomplete="off" hidden>
    <div class="barStep"><span id="amxStep"></span><span id="amxPrompt"></span><span id="amxSteps" aria-hidden="true"><i></i><i></i><i></i></span></div>
+   <div id="chooseNext" hidden><span id="afterChoice" role="status"></span><button type="button" id="cancelNext" data-copy="cancelNext"></button></div>
    <div class="pair">
     <label class="field" for="team" data-copy="team"></label>
     <select id="team" autocomplete="off" required disabled></select>
@@ -382,11 +429,13 @@ html[dir=rtl] #viewer .av-arrow{right:auto;left:15px}
     <button type="button" id="searchFirst" data-amx="find" hidden><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M3 10a7 7 0 1 0 14 0 7 7 0 1 0-14 0M15 15l6 6"/></svg><span data-copy="find"></span></button>
    </div>
    <div class="slot">
-    <button type="button" data-amx="people"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M8 7a4 4 0 1 0 8 0 4 4 0 1 0-8 0M4 21v-2a8 7 0 0 1 16 0v2"/></svg><span data-copy="people"></span></button>
+    <button type="button" data-amx="pass" id="passBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2zM6 12a2 2 0 1 0 4 0 2 2 0 0 0-4 0Zm-1 5a3 3 0 0 1 6 0M14 10h5m-5 4h4"/></svg><span data-copy="pass"></span></button>
+    <button type="button" id="pickPeople" data-amx="people"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M8 7a4 4 0 1 0 8 0 4 4 0 1 0-8 0M4 21v-2a8 7 0 0 1 16 0v2"/></svg><span data-copy="people"></span></button>
     <button type="button" class="prime" data-amx="all"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M3 5h18v16H3zM7 3v4m10-4v4M3 10h18M7 14h3m3 0h4M7 17h3"/></svg><span data-copy="agendaAll"></span></button>
    </div>
    <p id="rules"></p>
    <p id="chosen" aria-live="polite" dir="auto"></p>
+   <label id="rememberRow" hidden><input id="rememberDevice" autocomplete="off" type="checkbox"><span data-copy="remember"></span></label>
    <button type="submit" id="go" aria-describedby="chosen notice" data-copy="go" disabled></button>
   </form>
   <div id="loading" hidden><progress id="progress" max="100" aria-labelledby="status"></progress></div>
@@ -398,15 +447,24 @@ html[dir=rtl] #viewer .av-arrow{right:auto;left:15px}
   <button type="button" id="quick" data-copy="quick" hidden></button>
   
  </section>
+ <div class="academyActions">
+  <button type="button" data-amx="programme"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3zM3 10h18M8 3v4m8-4v4M7 14h2m3 0h5M7 17h2m3 0h5"/></svg><span data-copy="programme"></span></button>
+  <button type="button" id="engage" data-amx="engage"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 11a7 6 0 0 1-7 6H7l-4 3 1-5a7 6 0 1 1 12-4ZM17 10a6 5 0 0 1 3 8l1 4-5-2a6 5 0 0 1-5-2"/></svg><span data-copy="engage"></span></button>
+  <button type="button" data-amx="guide"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3zM3 10h18M8 3v4m8-4v4M9 15l2 2 4-4"/></svg><span data-copy="guide"></span></button>
+ </div>
  <div class="programmeCard">
   <button type="button" data-amx="agenda"><span class="dayBadge"><span data-copy="sun"></span><strong>03</strong></span><span><span class="eyetail" data-copy="programme"></span><b data-copy="explore"></b><small data-copy="dates"></small></span></button>
   <button type="button" data-amx="updates"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M3 17h18l-2-3V9a7 7 0 0 0-14 0v5ZM10 20q2 3 4 0"/></svg><span data-copy="alerts"></span></button>
  </div>
- <div id="roles" role="group" aria-label="Role">
-  <button type="button" data-copy="participant"></button><button type="button" data-copy="guest"></button>
-  <button type="button" data-copy="manager"></button><button type="button" data-copy="organizer"></button>
+ <div id="datesBar">
+  <div class="datesHead"><span data-copy="month"></span><button type="button" data-copy="agendaAll" data-amx="all"></button></div>
+  <div class="weekStrip" id="lineDates"></div>
  </div>
  <div class="toolsGrid"><button type="button" data-amx="day"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M3 5h18v16H3zM7 3v4m10-4v4M3 10h18M7 14h3m3 0h4M7 17h3"/></svg><span data-copy="day"></span></button><button type="button" data-amx="rooms"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 10a8 8 0 1 1 16 0c0 5-8 12-8 12S4 15 4 10ZM9 10a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg><span data-copy="rooms"></span></button><button type="button" data-amx="updates"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M3 17h18l-2-3V9a7 7 0 0 0-14 0v5ZM10 20q2 3 4 0"/></svg><span data-copy="updates"></span></button><button type="button" data-amx="prayer"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 3a9 9 0 1 0 9 11A8 8 0 0 1 12 3ZM18 3v6m-3-3h6"/></svg><span data-copy="prayer"></span></button><button type="button" data-amx="certificate"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M5 10a7 7 0 1 0 14 0 7 7 0 1 0-14 0M7 15l-1 7 6-3 6 3-1-7M9 10l2 2 4-4"/></svg><span data-copy="certificate"></span></button></div>
+ <div class="beforeMore">
+  <button type="button" class="ask" data-amx="ask"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 11a7 6 0 0 1-7 6H7l-4 3 1-5a7 6 0 1 1 12-4ZM17 10a6 5 0 0 1 3 8l1 4-5-2a6 5 0 0 1-5-2"/></svg><span data-copy="ask"></span><span id="askLine"></span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M8 12h8m-4-4v8"/></svg></button>
+  <button type="button" data-amx="contact"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-3a9 9 0 0 1 18 0v4a5 5 0 0 1-5 5h-4M3 11h4v6H5a2 2 0 0 1-2-2ZM21 11h-4v6h3"/></svg><span data-copy="contact"></span></button>
+ </div>
  <div class="accessFoot"><button id="share" type="button" hidden data-copy="share"></button>
   <details><summary data-copy="privacy"></summary><p class="bottom">
    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></svg>
@@ -415,6 +473,14 @@ html[dir=rtl] #viewer .av-arrow{right:auto;left:15px}
  </div>
 </div>
 <nav id="joinTools" aria-label="Academy"><button type="button" data-amx="home"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M3 10 12 3l9 7v11h-7v-6h-4v6H3Z"/></svg><span data-copy="home"></span></button><button type="button" data-amx="agenda"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M3 5h18v16H3zM7 3v4m10-4v4M3 10h18M7 14h3m3 0h4M7 17h3"/></svg><span data-copy="agenda"></span></button><button type="button" data-amx="check"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5M7 12l3 3 7-7"/></svg><span data-copy="checkIn"></span></button><button type="button" data-amx="rooms"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 10a8 8 0 1 1 16 0c0 5-8 12-8 12S4 15 4 10ZM9 10a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg><span data-copy="rooms"></span></button><button type="button" data-amx="feedback"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 12h6"/></svg><span data-copy="feedback"></span></button></nav>
+<dialog class="finderBox" id="roleBox" aria-labelledby="roleTitle">
+ <div class="boxHeader"><h2 id="roleTitle" data-copy="role"></h2><button type="button" data-copy="closeBox" id="roleDone"></button></div>
+ <div id="roles" role="group" aria-label="Role">
+  <button type="button" data-copy="participant"></button><button type="button" data-copy="guest"></button>
+  <button type="button" data-copy="manager"></button><button type="button" data-copy="organizer"></button>
+ </div>
+ <button type="button" id="peopleList" data-amx="people" data-copy="people"></button>
+</dialog>
 <dialog class="finderBox" id="directoryBox" aria-labelledby="boxTitle">
  <div class="boxHeader"><h2 id="boxTitle"></h2><button type="button" data-copy="closeBox" id="hideBox"></button></div>
  <p id="tipText"></p>
@@ -452,6 +518,11 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
    removeItem(k){memory.delete(k);try{sessionStorage.removeItem(k)}catch{}}
  }
  const dictionary={
+ guide:['Day Guide','دليل اليوم'],engage:['Engage','تفاعل'],pass:['My pass','بطاقتي'],
+ month:['January 2027','يناير ٢٠٢٧'],nextSession:['Next session','الجلسة القادمة'],
+ ask:['Ask ROX','اسأل روكس'],contact:['Contact Our Team','تواصل مع فريقنا'],
+ cancelNext:['Cancel','إلغاء'],
+ remember:['Remember me on this personal device for up to 8 hours','تذكرني على جهازي الشخصي لمدة تصل إلى ٨ ساعات'],
 
  "dash": [
   "Dashboard",
@@ -681,11 +752,148 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
  function current(){
    try{return !replaced&&invitation&&tab.getItem(linkKey)===invitation}catch{return false}
  }
+ // A browser may resume the existing session. No browser-side operation creates or extends a login.
+ const hours8=8*60*60*1000;
+ const resumeSlot=()=>namespace+'remember.'+scope;
+ const textBytes=value=>new TextEncoder().encode(value);
+ const releaseId=()=>encode(crypto.getRandomValues(new Uint8Array(16)));
+ let checking=null;
+ function inWindow(row){
+   const now=Date.now();
+   return Number.isSafeInteger(row?.issued)&&row.issued<=now+60000&&row.issued+hours8>now;
+ }
+ function storedResume(){
+   try{return JSON.parse(localStorage.getItem(resumeSlot()))}catch{return null}
+ }
+ function stillChosen(row){
+   return !row?.remembered||storedResume()?.id===row.id;
+ }
+ async function privateKey(raw,salt,purpose){
+   const root=await crypto.subtle.importKey('raw',raw,'HKDF',false,['deriveKey']);
+   return crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt,info:textBytes(namespace+purpose)},root,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+ }
+ async function remember(row,device){
+   if(!row.remembered)return;
+   try{
+     const iv=crypto.getRandomValues(new Uint8Array(12));
+     const key=await privateKey(decode(invitation),decode(device),'return.v1');
+     const plain=textBytes(JSON.stringify(row));
+     const body=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,plain);
+     if(!current()||getDevice()!==device)stop('expired');
+     localStorage.setItem(resumeSlot(),JSON.stringify({id:row.id,issued:row.issued,iv:encode(iv),data:encode(new Uint8Array(body))}));
+   }catch{row.remembered=false}
+ }
+ function discard(row){
+   if(!row?.id||!scope)return;
+   try{if(storedResume()?.id===row.id)localStorage.removeItem(resumeSlot())}catch{}
+   void shellStore(row.id,'delete');
+ }
+ async function recall(device){
+   const box=storedResume();
+   if(!box)return null;
+   try{
+     if(!device||!inWindow(box))throw Error();
+     const key=await privateKey(decode(invitation),decode(device),'return.v1');
+     const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(box.iv)},key,decode(box.data));
+     const row=JSON.parse(new TextDecoder().decode(bytes));
+     if(!row.remembered||row.id!==box.id||row.issued!==box.issued||!inWindow(row))throw Error();
+     return row;
+   }catch{discard(box);return null}
+ }
+ async function returning(){
+   let row=saved();
+   try{
+     const device=getDevice();
+     const manual=tab.getItem(namespace+'choose.'+scope);
+     if(!row&&!manual)row=await recall(device);
+     if(!row)return null;
+     if(!device||!current()||!stillChosen(row)||row.scope!==scope||!validToken(row.token)||
+       (row.id&&!inWindow(row))||!row.shared||row.role!=='participant'||
+       encode(await sha(decode(device)))!==row.deviceHash||!stillChosen(row)||!current())throw Error();
+     tab.setItem(sessionKey,JSON.stringify(row));
+     // The server checks expiry, revocation, pairing and assignment on every return.
+     checking=checked({path:'/api/app',token:row.token,mobile:true},AbortSignal.timeout(16000))
+       .then(r=>r.json()).then(value=>({value}),error=>({error}));
+     return row;
+   }catch{
+     if(row){discard(row);forget(row.token)}
+     return null;
+   }
+ }
+ // Keep only an encrypted, verified application package. No personalized HTML or API responses.
+ // A cache failure, quota limit or disabled storage always falls back to the authenticated download.
+ function shellStore(id,operation,value){
+   if(!id)return Promise.resolve(null);
+   return new Promise(resolve=>{
+     let done=false,db,output=null;
+     const finish=v=>{if(done)return;done=true;clearTimeout(timer);db?.close();resolve(v)};
+     const timer=setTimeout(()=>finish(null),450);
+     try{
+       const open=indexedDB.open('amx-academy-static-2027',1);
+       open.onupgradeneeded=()=>open.result.createObjectStore('packages');
+       open.onerror=open.onblocked=()=>finish(null);
+       open.onsuccess=()=>{
+         db=open.result;
+         if(done){db.close();return}
+         try{
+           const tx=db.transaction('packages',operation==='get'?'readonly':'readwrite');
+           const store=tx.objectStore('packages');
+           tx.onabort=tx.onerror=()=>finish(null);
+           tx.oncomplete=()=>finish(output);
+           if(operation==='get'){
+             const q=store.get(id);q.onsuccess=()=>{output=q.result};
+           }else if(operation==='delete')store.delete(id);
+           else{
+             store.put(value,id);
+             const all=store.openCursor();
+             all.onsuccess=()=>{const cursor=all.result;if(cursor){if(!inWindow(cursor.value))cursor.delete();cursor.continue()}};
+           }
+         }catch{finish(null)}
+       }
+     }catch{finish(null)}
+   });
+ }
+ const appKey=row=>privateKey(textBytes(row.token),decode(row.deviceHash),'package.v1.'+row.scope);
+ async function correctPackage(buffer,m){
+   if(buffer.byteLength!==m.bytes)return false;
+   return Array.from(await sha(buffer),b=>b.toString(16).padStart(2,'0')).join('')===m.hash.toLowerCase();
+ }
+ async function unpackLocal(row,m){
+   if(!inWindow(row)||!row.id)return null;
+   try{
+     const box=await shellStore(row.id,'get');
+     if(!box||box.issued!==row.issued||box.hash!==m.hash||box.data.byteLength!==m.bytes+16)return null;
+     const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:box.iv},await appKey(row),box.data);
+     if(await correctPackage(raw,m))return new Blob([raw]);
+   }catch{}
+   return null;
+ }
+ async function savePackage(row,m,packed){
+   if(!inWindow(row)||!row.id)return;
+   try{
+     const iv=crypto.getRandomValues(new Uint8Array(12));
+     const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},await appKey(row),await packed.arrayBuffer());
+     if(current()&&saved()?.token===row.token&&stillChosen(row)){
+       await shellStore(row.id,'put',{data,hash:m.hash,issued:row.issued,iv});
+     }
+   }catch{}
+ }
+ function installFastHome(){
+   // Scope is restricted to this invitation page. A private browser may decline service workers.
+   if(location.origin!=='https://veridiqa.net'||!navigator.serviceWorker)return;
+   const script=location.origin+entry+'fast.js';
+   navigator.serviceWorker.getRegistration(entry).then(current=>{
+     if(current&&[current.active,current.waiting,current.installing].some(s=>s&&s.scriptURL!==script))return;
+     return navigator.serviceWorker.register(script,{scope:entry,updateViaCache:'none'});
+   }).catch(()=>{});
+ }
+
  function saved(){
    try{return JSON.parse(tab.getItem(sessionKey))}catch{return null}
  }
  function forget(token){
-   try{if(!token||saved()?.token===token)tab.removeItem(sessionKey)}catch{}
+   try{const row=saved();
+     if(!token||row?.token===token){tab.removeItem(sessionKey);discard(row)}}catch{}
  }
  function newLink(event){
    const next=location.hash.slice(1);
@@ -695,8 +903,11 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
    document.documentElement.style.visibility='hidden';
    try{
      history.replaceState(null,'',cleanPath());
-     forget();tab.removeItem(linkKey);
-     if(invitationPattern.test(next))tab.setItem(linkKey,next);
+     const supplied=next.replace(/^invite=/,'').replace(/[.,،]+$/,'');
+     if(supplied!==invitation){
+       forget();tab.removeItem(linkKey);
+       if(invitationPattern.test(supplied))tab.setItem(linkKey,supplied);
+     }
    }finally{location.reload()}
  }
  function trackLink(){
@@ -799,7 +1010,18 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
    ticket=encode(await sha(bytes));
    scope=encode(await sha(decode(ticket)));
    deviceSlot=namespace+'device.'+scope;
-   const data=await readTeamList(ticket);
+   checking=null;
+   const pending=readTeamList(ticket);
+   const resume=returning().then(prior=>{
+     if(prior||!current()||!busy)return prior;
+     if(!saved()&&!people.size){
+       choosingTeam=true;fields();form.hidden=false;
+       el('loading').hidden=true;announce();void homeMedia();
+     }
+     return prior;
+   });
+   const [data,prior]=await Promise.all([pending,resume]);
+   if(prior)requireThat(current(),'expired');
    programme=Array.isArray(data.programme)?data.programme:[];
    requireThat(programme.length>0,'unavailable');
    const {sealed,mode}=data;
@@ -843,13 +1065,15 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
    try{
      const copy=saved();
      return current()&&copy?.token===session.token&&copy.shared===true&&copy.role==='participant'&&
-       copy.mode===session.mode&&copy.track===session.track&&copy.key===session.key&&
+       stillChosen(session)&&copy.mode===session.mode&&copy.track===session.track&&copy.key===session.key&&
        copy.deviceHash===session.deviceHash&&copy.scope===scope&&getDevice()===device;
    }catch{return false}
  }
- async function getPayload(auth){
+ async function getPayload(auth,row){
    const m=auth.manifest;
    requireThat(m&&Number.isInteger(m.parts)&&m.parts>0&&m.parts<=512&&Number.isInteger(m.bytes)&&m.bytes>0&&m.bytes<=32*1024*1024&&/^[0-9a-f]{64}$/i.test(m.hash));
+   const local=await unpackLocal(row,m);
+   if(local)return unpackApplication(local);
    const chunks=new Array(m.parts);let cursor=0,total=0,failed=false;
    announce('load',false,0);
    async function load(){
@@ -871,6 +1095,12 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
    const packed=new Blob(chunks);
    const digest=await crypto.subtle.digest('SHA-256',await packed.arrayBuffer());
    requireThat(Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')===m.hash.toLowerCase());
+   const storing=savePackage(row,m,packed);
+   const source=await unpackApplication(packed);
+   await storing;
+   return source;
+ }
+ async function unpackApplication(packed){
    const reader=packed.stream().pipeThrough(new DecompressionStream('gzip')).getReader();
    const decoder=new TextDecoder('utf-8',{fatal:true});
    let length=0,source='';
@@ -895,11 +1125,12 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
      profile=JSON.stringify({track,key,label,city:identity.city,cityScope:identity.cityScope}).replace(/[<>&\u2028\u2029]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
    }else requireThat(!source.includes(marker));
    const nonce=btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(24))));
-   const csp=document.querySelector('meta[http-equiv="Content-Security-Policy"]').content.replace('https://veridiqa.net/academy/join/welcome/ ','').replace("script-src 'unsafe-inline'","script-src 'nonce-"+nonce+"' 'sha256-MMua3W1dKECI3iW/TXB8AayCyTwpaBxvEd2y295S78o=' 'sha256-rvtBmOEhF/J4hx8reJ7ObzGyq7h5ZDjzhxFaDMq8xls='");
+   const csp=document.querySelector('meta[http-equiv="Content-Security-Policy"]').content.replace('worker-src https://veridiqa.net/academy/join/fast.js; ','').replace('https://veridiqa.net/academy/join/welcome/ ','').replace("script-src 'unsafe-inline'","script-src 'nonce-"+nonce+"' 'sha256-MMua3W1dKECI3iW/TXB8AayCyTwpaBxvEd2y295S78o=' 'sha256-rvtBmOEhF/J4hx8reJ7ObzGyq7h5ZDjzhxFaDMq8xls='");
    const policies='<head><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><meta http-equiv="Content-Security-Policy" content="'+csp+'">';
    source=source.replace('<head>',()=>policies).replace('<script>',()=>'<script nonce="'+nonce+'">')
      .replaceAll("location.replace('/')","window.academy41Exit()").replaceAll("location.assign('/')","window.academy41Exit()")
      .replace("destination=team===null ? '/#home' : '/?team='+lineKeys[team]+'#home'","destination='/academy/join/#home'")
+     .replaceAll("t('Team programme','برنامج الفريق')","t('Programme','البرنامج')")
      .replaceAll("tr('Sign out','تسجيل الخروج')","tr('Change name','تغيير الاسم')");
    return source.replace(marker,()=>profile);
  }
@@ -912,7 +1143,7 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
    }
    function exit(reason){
      if(ended||replaced)return;
-     ended=true;forget(token);
+     ended=true;tab.setItem(namespace+'choose.'+scope,'1');forget(token);
      arabic=document.documentElement.lang==='ar';
      if(reason==='bound'){
        const box=document.createElement('div'),message=document.createElement('p'),button=document.createElement('button');
@@ -927,6 +1158,9 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
      document.documentElement.style.visibility='hidden';reload();
    }
    trackLink();
+   if(session.remembered)addEventListener('storage',event=>{
+     if((!event.key||event.key===resumeSlot()||event.key===deviceSlot)&&!active(session,device))exit();
+   });
    Object.defineProperty(window,'academy41Identity',{value:Object.freeze(identity),configurable:false});
    Object.defineProperty(window,'academy41Exit',{value:exit,configurable:false});
    Object.defineProperty(window,'academyMobileAsset',{value:async index=>{
@@ -949,6 +1183,12 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
      }
      const payload={path,token};
      if(opts.body!==undefined)payload.data=JSON.parse(opts.body);
+     if(path==='/api/logout'){
+       // Clear this browser even if the server is unreachable. Never replay a logout.
+       forget(token);
+       try{return await api(payload,AbortSignal.timeout(3500))}
+       finally{exit()}
+     }
      let result
      if(path==='/api/state'){
        if(!reading){
@@ -963,7 +1203,7 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
        result=await api(payload,opts.signal)
      }
      if(await isBound(result))exit('bound');
-     else if(result.status===401||path==='/api/logout'&&result.ok)exit();
+     else if(result.status===401)exit();
      return result;
    };
    addEventListener('pagehide',()=>{document.documentElement.style.visibility='hidden'});
@@ -978,6 +1218,7 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
    if(busy||replaced)return;
    if(!session&&guestMode)return viewSessions()
    let opened=null;
+   const preflight=session?checking:null;checking=null;
    const selected=session||selection();
    if(!selected)return;
    mode(true,session);announce('lookup');
@@ -989,13 +1230,20 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
        const {key,track}=selected;
        const login=await (await checked({path:'/api/join',mobile:true,data:{ticket,device,key,track}})).json();
        requireThat(current()&&match(login,selected)&&validToken(login.token)&&getDevice()===device,'expired');
-       opened=login;session={token:login.token,role:'participant',shared:true,key,track,mode:eventMode,scope,deviceHash};
+       opened=login;session={token:login.token,role:'participant',shared:true,key,track,mode:eventMode,scope,deviceHash,
+         issued:Date.now(),id:releaseId(),remembered:eventMode==='live'&&el('rememberDevice').checked};
+       tab.removeItem(namespace+'choose.'+scope);
+       discard(storedResume());
+       await remember(session,device);
+       requireThat(current()&&getDevice()===device,'expired');
        try{tab.setItem(sessionKey,JSON.stringify(session))}catch{stop('browser')}
        mode(true,session);
      }
      const {token,key,track}=session;
      requireThat(validToken(token)&&match(session,selected)&&session.scope===scope&&session.deviceHash===deviceHash&&active(session,device),'expired');
-     const auth=opened?.manifest?opened:await (await checked({path:'/api/app',token,mobile:true})).json();
+     const prepared=preflight?await preflight:null;
+     if(prepared?.error)throw prepared.error;
+     const auth=opened?.manifest?opened:prepared?prepared.value:await (await checked({path:'/api/app',token,mobile:true})).json();
      requireThat(match(auth,session)&&active(session,device),'expired');
      const identity={key,role:'participant',track,label:people.get(key).name,shared:true,mode:eventMode};
      if(identity.role==='participant'){
@@ -1004,7 +1252,9 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
        const bytes=new TextEncoder().encode('academy-city-v1|'+token+'|'+identity.track+'|'+identity.key);
        identity.cityScope=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
      }
-     const source=prepare(await getPayload({...auth,token}),identity);
+     const original=await getPayload({...auth,token},session);
+     const played=el('amxFilm').played.length>0;
+     const source=prepare(played?original.replace('openedLink=false,introSpent=false','openedLink=false,introSpent=true'):original,identity);
      requireThat(active(session,device),'expired');
      history.replaceState(null,'',cleanPath());
      people.clear();team.replaceChildren();nameField.replaceChildren();el('chosen').textContent='';
@@ -1012,6 +1262,7 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
      monitor.disconnect();retireHome();
      document.open();
      install(identity,session,device);
+     if(openNext)document.addEventListener('DOMContentLoaded',followChoice,{once:true});
      document.write(source);
      document.close();
    }catch(err){
@@ -1022,7 +1273,7 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
      if(!session&&reason==='expired'&&people.get(selected.key)?.tracks.includes(selected.track)){
         team.value=String(selected.track);names(selected.key);announce('resume',true)
      }else announce(reason,true);
-     if(session)el('retry').focus();else status.focus();
+     if(session)el('retry').focus();else{void homeMedia();status.focus()}
    }
  }
  async function init(){
@@ -1037,8 +1288,10 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
      try{
        
        if(incoming&&!/^[a-z][a-z0-9_-]{0,30}$/i.test(incoming)){
-         forget();
-         tab.removeItem(linkKey);
+         if(incoming!==tab.getItem(linkKey)){
+           tab.removeItem(sessionKey);
+           tab.removeItem(linkKey);
+         }
          if(invitationPattern.test(incoming))tab.setItem(linkKey,incoming);
        }
        incoming='';invitation=tab.getItem(linkKey)||'';
@@ -1047,21 +1300,16 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
      // The existing role and team labels are part of this document. Let a new
      // visitor pick them while the protected directory loads. Never expose
      // names, schedules, sharing or submission until authorization completes.
-     if(!saved()&&!people.size){
-       choosingTeam=true;fields();form.hidden=false;
-       el('loading').hidden=true;announce();
-     }
      const read=directory();
-     if(!saved())void homeMedia();
      await read;
      const session=saved();
      mode(false);announce();
-     if(session)await run(session);
+     if(session)await run(session);else void homeMedia();
    }catch(err){
      if(replaced)return;
      choosingTeam=false;
      const reason=failureReason(err);
-     if(reason==='invalid'){amxMediaStop();el('gate').classList.remove('invited');welcomeStarted=false;el('recovery').hidden=false;el('heading').textContent=t('access');forget();try{tab.removeItem(linkKey)}catch{}}
+     if(reason==='invalid'){discard(storedResume());amxMediaStop();el('gate').classList.remove('invited');welcomeStarted=false;el('recovery').hidden=false;el('heading').textContent=t('access');forget();try{tab.removeItem(linkKey)}catch{}}
      mode(false,null,!['invalid','browser'].includes(reason));announce(reason,true);
      if(listResult&&reason!=='invalid'){listDetails();el('personalFallback').hidden=false}
    }
@@ -1236,7 +1484,7 @@ function showViewer(root,rows,track,role,label,arabic,onClose){
    el('quick').hidden=!people.size||busy||guestMode||!status.classList.contains('fail')
  }
  function viewSessions(){return browseAgenda()}
- function browseAgenda(selectedLine){
+ function browseAgenda(selectedLine,targetDate=0){
    if(!current()||!programme.length||busy||(!team.value&&selectedLine===undefined))return
    const track=selectedLine??Number(team.value);amxMediaStop()
    const who=()=>t(role==='participant'?'guest':role)
@@ -1244,6 +1492,10 @@ function showViewer(root,rows,track,role,label,arabic,onClose){
    viewLanguage=showViewer(viewer,programme,track,who(),el('guestName').value.trim(),arabic,()=>{
      viewer.replaceChildren();viewer.hidden=true;main.hidden=false;viewLanguage=null;scrollTo(0,0);team.focus({preventScroll:true})
    })
+   const dates=viewer.querySelector('.av-dates')
+   if(targetDate&&dates&&Array.from(dates.options).some(o=>Number(o.value)===targetDate)){
+     dates.value=String(targetDate);dates.dispatchEvent(new Event('change'))
+   }
    scrollTo(0,0)
  }
  el('quick').onclick=()=>{roleSet('guest');viewSessions()}
@@ -1279,7 +1531,7 @@ function showViewer(root,rows,track,role,label,arabic,onClose){
    if(!old||busy)return;
    mode(true,old);forget(old.token);
    try{await api({path:'/api/logout',token:old.token,data:{}},AbortSignal.timeout(4000))}catch{}
-   names();mode(false);announce();team.focus();
+   names();mode(false);announce();void homeMedia();team.focus();
  };
  lang.onclick=()=>{arabic=!arabic;localize();history.replaceState(null,'',cleanPath())};
 
@@ -1472,6 +1724,64 @@ function retireHome(){
 }
 const chooseBox=el('directoryBox')
 const ordinary=(en,ar)=>arabic?ar:en
+let openNext='',listDay=0
+function drawDates(){
+ const strip=el('lineDates')
+ strip.replaceChildren()
+ const selected=!choosingTeam&&team.value!==''&&Number(team.value)>=0
+ const use=selected?programme.filter(row=>row.line===Number(team.value)):programme
+ const days=Array.from(new Set(use.map(row=>row.day))).sort((a,b)=>a-b)
+ const now=new Date(Date.now()+10800000)
+ const weekday=d=>new Intl.DateTimeFormat(arabic?'ar-EG':'en-GB',{timeZone:'UTC',weekday:'short',calendar:'gregory'}).format(Date.UTC(2027,0,d))
+ const stamp=(r,end)=>{
+  const time=String(r.hours).match(/(\d{1,2}):(\d{2})/g)?.[end]||'23:59'
+  const [h,m]=time.split(':').map(Number)
+  return Date.UTC(2027,0,r.day,h,m)
+ }
+ const ordered=[...use].sort((a,b)=>stamp(a,0)-stamp(b,0))
+ const first=ordered.find(r=>stamp(r,1)>now.getTime())
+ listDay=first?.day||days[0]||3
+ const badge=document.querySelector('.programmeCard .dayBadge')
+ badge.querySelector('span').textContent=weekday(listDay).toUpperCase()
+ badge.querySelector('strong').textContent=String(listDay).padStart(2,'0')
+ const line=selected?teams[Number(team.value)][arabic?1:0]:''
+ const data=document.querySelector('.programmeCard')
+ data.querySelector('.eyetail').textContent=selected&&first?(stamp(first,0)<=now.getTime()?ordinary('In session','الجلسة الحالية'):t('nextSession'))+' · '+line:t('programme')
+ data.querySelector('b').textContent=selected&&first?(arabic?first.ar||first.title:first.title):t('explore')
+ data.querySelector('small').textContent=selected&&first?weekday(listDay)+' '+listDay+' · '+first.hours+' '+ordinary('KSA','بتوقيت السعودية'):selected?line:t('dates')
+ if(!selected)return
+ for(const d of days){
+  const b=document.createElement('button'),n=document.createElement('b')
+  b.type='button';b.textContent=weekday(d).toUpperCase()
+  n.textContent=String(d).padStart(2,'0');b.append(n)
+  if(d===listDay)b.className='next'
+  b.onclick=()=>browseAgenda(Number(team.value),d)
+  strip.append(b)
+ }
+}
+function nextStep(action){
+ openNext=action
+ if(role!=='participant')roleSet('participant')
+ if(guestMode){team.value='';names()}
+ updateSteps()
+ chooseHome()
+}
+function followChoice(){
+ const targets={guide:'#main .d24launch',programme:'#main .v3-open',engage:'#main .learnOpen34',pass:'#main .pass32',feedback:'nav [data-id="feedback"]',ask:'#main .ask32',contact:'#main .contactLaunch25'}
+ const selector=targets[openNext]
+ if(!selector)return
+ const start=performance.now()
+ function find(){
+   const button=document.querySelector(selector)
+   if(button){button.click();return}
+   if(performance.now()-start<2500)requestAnimationFrame(find)
+ }
+ requestAnimationFrame(find)
+}
+
+el('roleDone').onclick=()=>el('roleBox').close()
+el('cancelNext').onclick=()=>{openNext='';updateSteps();chooseHome()}
+
 function updateSteps(){
  if(!el('amxSteps'))return
  const showFind=!guestMode&&!team.value
@@ -1482,10 +1792,21 @@ function updateSteps(){
  el('searchFirst').hidden=!showFind
  nameField.hidden=guestMode||showFind
  el('go').hidden=!guestMode&&!selection()
+ el('rememberRow').hidden=guestMode||!selection()||eventMode!=='live'
+ const choice=selection(),choiceId=choice?choice.key+'/'+choice.track:''
+ if(choiceId!==rememberedChoice){rememberedChoice=choiceId;el('rememberDevice').checked=false}
  el('rules').hidden=!guestMode&&step===1
  el('guestName').placeholder=t('optional')
  el('roles').setAttribute('aria-label',t('role'))
+ el('pickPeople').hidden=!!choice&&!guestMode
+ el('passBtn').hidden=!el('pickPeople').hidden
+ el('peopleList').disabled=busy||!people.size
+ el('chooseNext').hidden=!openNext||guestMode
+ el('afterChoice').textContent=openNext?ordinary('Confirm your name to open ','أكّد اسمك لفتح ')+t(openNext):''
+ el('askLine').textContent=team.value&&Number(team.value)>=0?teams[Number(team.value)][arabic?1:0]:t('selectTeam')
+ drawDates()
 }
+let rememberedChoice='';
 const monitor=new MutationObserver(updateSteps)
 monitor.observe(submit,{attributes:true,attributeFilter:['disabled'],childList:true})
 function chooseHome(){
@@ -1550,10 +1871,15 @@ document.querySelectorAll('[data-amx]').forEach(btn=>btn.addEventListener('click
   else if(action==='updates'){viewer.querySelector('.av-return')?.click();tip(t('updates'),tips.updates[arabic?1:0],false)}
   return
  }
- if(action==='home')return scrollTo(0,0)
+ if(action==='home'){openNext='';updateSteps();scrollTo(0,0);return}
+ if(btn.id==='peopleList')el('roleBox').close()
+ if(['guide','programme','engage','pass','feedback','ask','contact'].includes(action)&&!form.hidden&&current()&&(!busy||choosingTeam)){
+   if(guestMode&&['guide','programme'].includes(action))return browseAgenda(Number(team.value),action==='guide'?listDay:0)
+   return nextStep(action)
+ }
  if(action==='more'){
   if(form.hidden)return chooseHome()
-  el('roles').scrollIntoView({block:'center'});roleButtons[0].focus({preventScroll:true});return
+  el('roleBox').showModal();roleButtons[0].focus({preventScroll:true});return
  }
  if(action==='currency')return tip(t('currency'),ordinary('1 USD = 3.75 SAR. Open the currency converter after joining.','كل دولار أمريكي يساوي ٣٫٧٥ ريال سعودي. افتح محول العملات بعد الانضمام.'),true)
  if(tips[action])return tip(t(action==='check'?'checkIn':action),tips[action][arabic?1:0])
@@ -1567,7 +1893,9 @@ document.querySelectorAll('[data-amx]').forEach(btn=>btn.addEventListener('click
   browseAgenda(track)
  }
 }))
-roleButtons.forEach(btn=>btn.addEventListener('click',()=>requestAnimationFrame(chooseHome)))
+roleButtons.forEach(btn=>btn.addEventListener('click',()=>{
+  el('roleBox').close();openNext='';updateSteps();requestAnimationFrame(chooseHome)
+}))
 team.addEventListener('change',()=>requestAnimationFrame(()=>{
  if(team.value&&!busy)el('pickCard').scrollIntoView({block:'nearest'})
 }))
@@ -1577,6 +1905,7 @@ nameField.addEventListener('change',()=>requestAnimationFrame(()=>{
 addEventListener('pagehide',()=>amxMediaStop())
 
  trackLink();localize();void init();
+ if(current())setTimeout(installFastHome,700);
 })();
 </script>
 </body>
