@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#07182d">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' blob: data:; script-src 'unsafe-inline'; connect-src 'none'; frame-src 'self' blob:; img-src blob: data:; font-src blob: data:; media-src blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' blob: data:; script-src 'unsafe-inline'; connect-src https://jsroktftnrdxeynqpbue.supabase.co/functions/v1/amarox-academy-2027; frame-src 'none'; img-src blob: data:; font-src blob: data:; media-src blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="icon" href="data:,">
 <title>Academy · Veridiqa</title>
 <style>
@@ -16,17 +16,17 @@ body,h1,h2,p{margin:0}
 button,input{font:inherit}
 button{cursor:pointer}
 button:disabled{cursor:wait;opacity:.65}
-button:focus-visible,input:focus-visible,.drop:focus-within{outline:3px solid #40aeda;outline-offset:4px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #40aeda;outline-offset:4px}
 [hidden]{display:none!important}
 #gate{min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 14% 5%,#193a5a 0%,transparent 48%),radial-gradient(ellipse at 95% 104%,#102f52,transparent 49%),#07182d;display:grid;grid-template-rows:auto 1fr;padding:max(24px,env(safe-area-inset-top)) max(6vw,20px) max(36px,env(safe-area-inset-bottom));color:#f7f9ff}
-header,.brand,.eyebrow,.bottom,.or,#bar,#exit{display:flex;align-items:center}
-header,#bar{justify-content:space-between}
+header,.brand,.eyebrow,.bottom{display:flex;align-items:center}
+header{justify-content:space-between}
 header{max-width:1180px;width:100%;margin:auto}
 .brand{gap:12px;font-size:18px;letter-spacing:.21em;font-weight:600;font-family:Georgia,serif}
 .brand svg{width:43px;height:43px}
 #lang{border:1px solid #617791;background:transparent;color:white;padding:5px 17px;min-height:42px;border-radius:100px;font-size:15px;font-weight:600}
-#lang:hover,#exit:hover{background:#183956}
-main{align-self:center;justify-self:center;max-width:1000px;width:100%;display:grid;grid-template-columns:.92fr 1.08fr;gap:7%;align-items:center;padding:42px 0 60px}
+#lang:hover{background:#183956}
+main{align-self:center;justify-self:center;max-width:1000px;width:100%;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:7%;align-items:center;padding:42px 0 60px}
 .eyebrow{gap:13px;color:var(--gold);font-size:13px;text-transform:uppercase;letter-spacing:.15em;font-weight:700}
 .eyebrow:before{content:"";display:block;width:38px;height:2px;background:currentColor}
 h1{font:normal clamp(61px,7vw,93px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:16px 0 21px}
@@ -34,12 +34,19 @@ h1{font:normal clamp(61px,7vw,93px)/1.1 Georgia,serif;letter-spacing:-.04em;marg
 .panel{background:#fcfdff;box-shadow:0 24px 84px #020b1b52;border-radius:24px;padding:clamp(23px,3.3vw,39px);color:var(--ink);min-width:0}
 h2{font-size:24px;line-height:1.35;letter-spacing:-.025em;margin-bottom:22px}
 .field{display:block;font-weight:600;font-size:15px;margin:0 0 8px}
-.drop{position:relative;display:grid;justify-items:center;text-align:center;padding:20px 8px;border:1px dashed #8ca3ba;border-radius:14px;background:#f0f5fa;gap:5px;color:var(--blue)}
-.drop:hover,.drop.active{background:#e2f1fd;border-color:#104a7d}
-.drop svg{height:26px;width:26px;margin-bottom:4px}
-.drop b{font-size:16px}
-.drop bdi{font-size:13px;overflow-wrap:anywhere;color:#455d72}
-#file{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#code,#go,#retry{display:block;border-radius:12px;min-height:52px;padding:12px 16px;width:100%;font-size:1rem}
+#code{background:#f2f6fb;color:#0b2b4b;letter-spacing:.075em;border:1px solid #819ab3}
+#code:focus{background:white}
+#go,#retry{margin-top:16px;background:#123f68;color:white;font-weight:650;border:1px solid #103c66}
+#go:hover,#retry:hover{background:#0a3053}
+#preview{display:block;margin-top:18px;width:fit-content;color:#174e78;font-size:.925rem;text-underline-offset:.23em}
+html[lang=ar] #code{text-align:right}
+#loading{display:grid;gap:.5rem;margin-top:1rem}
+#progress{width:100%;height:10px;accent-color:#15647e}
+#status{overflow-wrap:anywhere}
+#change{padding:9px 0;background:transparent;border:0;color:#164b77;text-decoration:underline;text-underline-offset:.23em}
+#notice{font-size:.92rem;line-height:1.52}
+#status:focus{outline:none}
 #status{font-size:14px;margin-top:14px;color:#173c64}
 #status.fail{color:#952d27}
 #status:empty{display:none}
@@ -49,11 +56,6 @@ html[lang=ar] :is(.eyebrow,h1,h2){font-family:Tahoma,Arial,sans-serif;letter-spa
 html[lang=ar] h1{font-size:clamp(42px,5.7vw,71px);font-weight:600;line-height:1.35}
 html[lang=ar] .eyebrow{font-size:16px}
 
-#viewer{position:fixed;inset:0;display:flex;flex-direction:column;background:#06142a;height:100vh;height:100dvh;color:white}
-#bar{padding:env(safe-area-inset-top) 12px 0;min-height:36px;flex:none;font-size:13px;gap:8px;color:var(--gold);background:#030e1d}
-#exit{gap:6px;border:0;color:white;background:transparent;min-height:36px;padding:3px 7px}
-#exit svg{height:15px;width:15px}
-#viewer iframe{border:0;display:block;flex:1;width:100%;min-height:0}
 @media(max-width:760px){
  #gate{padding-top:max(18px,env(safe-area-inset-top))}
  main{grid-template-columns:100%;gap:24px;max-width:480px;padding:37px 0 18px}
@@ -63,10 +65,10 @@ html[lang=ar] .eyebrow{font-size:16px}
  h2{font-size:21px;margin-bottom:16px}
  .eyebrow{font-size:11px}
 
- .drop{padding:16px 6px}
+
  .panel{border-radius:20px}
 }
-@media(max-width:370px){.brand{font-size:13px} #gate{padding-inline:14px}.panel{padding:17px}#lang{padding-inline:13px}.drop bdi{font-size:12px}}
+@media(max-width:370px){.brand{font-size:13px} #gate{padding-inline:14px}.panel{padding:17px}#lang{padding-inline:13px}}
 </style>
 </head>
 <body>
@@ -77,116 +79,261 @@ html[lang=ar] .eyebrow{font-size:16px}
 </header>
 <main>
  <section>
-  <p class="eyebrow" data-copy="private">Private preview</p>
+  <p class="eyebrow" data-copy="eyebrow">Team training</p>
   <h1 data-copy="title">Academy</h1>
-  <p class="intro" data-copy="intro">Select your Academy file to try the participant view and organizer dashboard. Closing or reloading this preview clears your responses.</p>
+  <p class="intro" data-copy="intro">Use your invitation code to open your team’s programme and send responses to your organizer.</p>
  </section>
  <section class="panel" aria-labelledby="heading">
-  <h2 id="heading" data-copy="heading">Open your preview</h2>
-  <label class="drop" id="drop">
-   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M3 9V5a1 1 0 0 1 1-1h5l2.5 3H20a1 1 0 0 1 1 1v3M3 20h16l3-9H6zM3 20V9"/></svg>
-   <b data-copy="pick">Choose your Academy file</b>
-   <bdi dir="ltr">Academy 4.1 · HTML</bdi>
-   <input type="file" id="file" accept=".html,text/html" aria-describedby="status">
-  </label>
-  <p role="status" aria-live="polite" id="status"></p>
+  <h2 id="heading" data-copy="heading">Join your team</h2>
+  <form id="login" autocomplete="off" novalidate>
+   <label class="field" for="code" data-copy="label">Private access code</label>
+   <input id="code" type="password" required autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="160" dir="ltr" aria-describedby="notice status">
+   <button type="submit" id="go" data-copy="go" disabled>Continue</button>
+  </form>
+  <div id="loading" hidden><progress id="progress" max="100" aria-labelledby="status"></progress></div>
+  <p role="status" aria-live="polite" aria-atomic="true" id="status" tabindex="-1"></p>
+  <button id="retry" type="button" data-copy="retry" hidden>Try again</button>
+  <button id="change" type="button" data-copy="change" hidden>Use another code</button>
   <p class="bottom">
    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></svg>
-   <span data-copy="privacy">This viewer opens the file on your device. No upload is required.</span>
+   <span id="notice" data-copy="notice">The organizer receives check-ins, ratings, surveys, votes, questions, comments, practice scores and activity records. Responses are stored in Sydney, Australia. Keep personal and patient information out of your responses.</span>
   </p>
-  <noscript>Enable JavaScript to use this preview. يرجى تفعيل جافاسكريبت لفتح المعاينة.</noscript>
+  <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;margin-top:12px"><a href="/academy/dashboard/" id="choose-role" style="color:#164b77;font-size:15px;font-weight:600" data-copy="choose">Organizer sign-in</a><a id="preview" href="/academy/preview/" data-copy="preview">Private device preview</a></div>
+  <noscript>Enable JavaScript to sign in. فعّل جافاسكريبت لتسجيل الدخول.</noscript>
  </section>
 </main>
 </div>
-<section id="viewer" hidden>
- <div id="bar"><span data-copy="bar">Private test · No shared responses</span><button id="exit" type="button"><span data-copy="close">Close</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 20 20"><path d="M3 3l14 14M3 17 17 3"/></svg></button></div>
-</section>
 <script>
 'use strict';
 (()=>{
- const expected=['dc2874e8f2fb75c88b5519926b6c57412f5ef492c833ad828329c3483f75eda9','39c635d1adea37f98d9894ad1176fa0ee23285a5ede92dfe904579797cc84cc6'];
- const byId=id=>document.getElementById(id);
- const gate=byId('gate'), viewer=byId('viewer'), status=byId('status'), picker=byId('file'), drop=byId('drop'), lang=byId('lang');
- const copy={
-  private:['Private preview','معاينة خاصة'],title:['Academy','الأكاديمية'],
-  intro:['Select your Academy file to try the participant view and organizer dashboard. Closing or reloading this preview clears your responses.','اختر ملف الأكاديمية لتجربة واجهة المشارك ولوحة المنظّم. تُحذف الردود عند إغلاق المعاينة أو إعادة تحميلها.'],
-  heading:['Open your preview','افتح المعاينة'],
-  pick:['Choose your Academy file','اختر ملف الأكاديمية'],
-  privacy:['This viewer opens the file on your device. No upload is required.','يفتح الملف على جهازك دون الحاجة إلى رفعه إلى الخادم.'],
-  bar:['Private test · No shared responses','تجربة خاصة · الردود غير مشتركة'],close:['Close','إغلاق'],
-  wrong:['This file does not match the current preview. Choose the original 4.1 HTML file.','هذا الملف لا يطابق المعاينة الحالية. اختر ملف HTML الأصلي للإصدار 4.1.'],
-  read:['Checking your file…','جارٍ التحقق من الملف…'],
-  missing:['Choose just one HTML file.','اختر ملف HTML واحدًا فقط.'],
-  browser:['Open this page over HTTPS in a current browser.','افتح هذه الصفحة عبر HTTPS باستخدام متصفح مُحدّث.'],
-  fileError:['Could not read this file. Select it again on your device.','تعذّرت قراءة الملف. اختره مجددًا من جهازك.'],
-  frame:['Academy preview','معاينة الأكاديمية']
+ const endpoint='https://jsroktftnrdxeynqpbue.supabase.co/functions/v1/amarox-academy-2027';
+ const channel=Object.freeze({participant:'/academy/live/',organizer:'/academy/dashboard/'});
+ const store=role=>'veridiqa.academy.2027.'+role;
+ const native=window.fetch.bind(window);
+ const el=id=>document.getElementById(id);
+ const input=el('code'), lang=el('lang'), form=el('login'), submit=el('go'), status=el('status'), progress=el('progress');
+ const dashboard=/^\/academy\/dashboard\/?$/.test(location.pathname);
+ if(dashboard)el('choose-role').href='/academy/live/';
+ const dictionary={
+   choose:dashboard?['Participant sign-in','دخول المشارك']:['Organizer sign-in','دخول المنظّم'],
+   eyebrow:dashboard?['Organizer access','دخول المنظّم']:['Team training','تدريب الفريق'],
+   title:['Academy','الأكاديمية'],
+   intro:dashboard?['Review team responses, manage polls and reply privately to participants.','راجِع ردود الفرق وأدِر استطلاعات الرأي وأجِب عن أسئلة المشاركين على انفراد.']:['Use your invitation code to open your team’s programme and send responses to your organizer.','أدخِل رمز الدعوة لفتح برنامج فريقك وإرسال ردودك إلى المنظّم.'],
+   heading:dashboard?['Open your dashboard','افتح لوحة المتابعة']:['Join your team','انضم إلى فريقك'],
+   label:['Private access code','رمز الدخول الخاص'],
+   go:['Continue','متابعة'],
+   preview:['Private device preview','معاينة خاصة على هذا الجهاز'],
+   notice:['The organizer receives check-ins, ratings, surveys, votes, questions, comments, practice scores and activity records. Responses are stored in Sydney, Australia. Keep personal and patient information out of your responses.','يتلقّى المنظّم تسجيلات الحضور والتقييمات والاستبيانات والأصوات والأسئلة والتعليقات ونتائج التدريب وسجل النشاط. تُخزَّن الردود في سيدني، أستراليا. تجنّب إدراج المعلومات الشخصية أو بيانات المرضى في ردودك.'],
+   verify:['Checking your code…','جارٍ التحقّق من الرمز…'],
+   lookup:['Checking your access…','جارٍ التحقّق من صلاحية الدخول…'],
+   load:['Opening Academy…','جارٍ فتح الأكاديمية…'],
+   check:['Verifying the download…','جارٍ التحقّق من الملف…'],
+   missing:['Paste your private code to continue.','الصق رمز الدخول الخاص بك للمتابعة.'],
+   invalid:['Check your code or ask the organizer for a new one.','تحقّق من الرمز أو اطلب رمزًا جديدًا من المنظّم.'],
+   expired:['Your session ended. Enter your access code again.','انتهت الجلسة. أدخِل رمز الدخول مرة أخرى.'],
+   failed:['The connection was interrupted. Check your internet connection and try again.','انقطع الاتصال. تحقّق من اتصالك بالإنترنت وحاول مرة أخرى.'],
+   unavailable:['Academy could not open. Try again or contact your organizer.','تعذّر فتح الأكاديمية. حاول مرة أخرى أو تواصل مع المنظّم.'],
+   damaged:['The download could not be verified. Try again.','تعذّر التأكد من سلامة الملف. حاول مرة أخرى.'],
+   browser:['Open this page in an up-to-date browser with session storage enabled.','استخدم متصفحًا حديثًا مع تفعيل تخزين الجلسة.'],
+   limited:['Please wait a minute, then try again.','انتظر دقيقة ثم أعد المحاولة.'],
+   retry:['Try again','أعِد المحاولة'],
+   change:['Use another code','استخدم رمزًا آخر']
  };
- let ar=/^ar\b/i.test(navigator.language), message='', busy=false, last=picker;
- const t=id=>copy[id][ar?1:0];
- function announce(key='',failed=false){
-  message=key;
-  status.classList.toggle('fail',failed);
-  status.textContent=key?t(key):'';
+ const locale=new URLSearchParams(location.search).get('lang');
+ let arabic=locale?locale==='ar':/^ar\b/i.test(navigator.language);
+ let state='', pct=null, busy=false, retrySession=null;
+ const t=id=>dictionary[id][arabic?1:0];
+ function announce(key='',failed=false,value=null){
+   state=key;pct=value;
+   status.classList.toggle('fail',failed);
+   status.textContent=key?t(key)+(value===null?'':' '+value+'%'):'';
+   if(value===null)progress.removeAttribute('value');else progress.value=value;
  }
  function localize(){
-  document.documentElement.lang=ar?'ar':'en';
-  document.documentElement.dir=ar?'rtl':'ltr';
-  document.title=t('title')+' · Veridiqa';
-  lang.lang=ar?'en':'ar';
-  lang.dir=ar?'ltr':'rtl';
-  lang.textContent=ar?'English':'العربية';
-  document.querySelectorAll('[data-copy]').forEach(el=>el.textContent=t(el.dataset.copy));
-  if(message)announce(message,status.classList.contains('fail'));
+   document.documentElement.lang=arabic?'ar':'en';
+   document.documentElement.dir=arabic?'rtl':'ltr';
+   document.title=t('heading')+' · Veridiqa';
+   lang.lang=arabic?'en':'ar';lang.dir=arabic?'ltr':'rtl';
+   lang.textContent=arabic?'English':'العربية';
+   document.querySelectorAll('[data-copy]').forEach(n=>n.textContent=t(n.dataset.copy));
+   announce(state,status.classList.contains('fail'),pct);
  }
- function pending(value){
-  busy=value;
-  picker.disabled=value;
+ function stop(reason='damaged'){throw Object.assign(new Error('Academy'),{reason})}
+ function requireThat(value,reason){if(!value)stop(reason)}
+ function mode(loading,session=null){
+   busy=loading;retrySession=session;
+   form.hidden=!!session;
+   input.disabled=submit.disabled=loading;
+   el('loading').hidden=!loading;
+   el('change').hidden=el('retry').hidden=loading||!session;
+   el('preview').hidden=loading;
  }
- function show(html){
-  const frame=document.createElement('iframe');
-  frame.title=t('frame');
-  frame.setAttribute('sandbox','allow-scripts allow-popups allow-downloads allow-modals');
-  frame.setAttribute('allow','fullscreen');
-  frame.referrerPolicy='no-referrer';
-  frame.srcdoc=html.replaceAll('close.autofocus=true','close.autofocus=false');
-  gate.hidden=true;
-  viewer.hidden=false;
-  viewer.append(frame);
-  byId('exit').focus();
-  announce();
+ function sessionClear(role,token){
+   try{if(sessionStorage.getItem(store(role))===token)sessionStorage.removeItem(store(role))}catch{}
  }
- byId('exit').onclick=()=>{
-  viewer.querySelector('iframe')?.remove();
-  viewer.hidden=true;
-  gate.hidden=false;
-  picker.value="";last.focus();
+ async function api(payload,signal){
+   const res=await native(endpoint,{method:'POST',credentials:'omit',mode:'cors',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',
+     headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:signal||AbortSignal.timeout(45000)});
+   return res;
+ }
+ async function checked(payload){
+   const res=await api(payload);
+   if(res.status===429)stop('limited');
+   if([401,403].includes(res.status))stop(payload.path==='/api/login'?'invalid':'expired');
+   if(!res.ok)stop(payload.path==='/api/login'&&res.status===400?'invalid':'unavailable');
+   return res;
+ }
+ async function getPayload(auth){
+   const m=auth.manifest;
+   requireThat(m&&Number.isInteger(m.parts)&&m.parts>0&&m.parts<=512&&Number.isInteger(m.bytes)&&m.bytes>0&&m.bytes<=32*1024*1024&&/^[0-9a-f]{64}$/i.test(m.hash));
+   const chunks=new Array(m.parts);let cursor=0,total=0,failed=false;
+   announce('load',false,0);
+   async function load(){
+     while(cursor<m.parts&&!failed){
+       const index=cursor++;
+       try{
+         const res=await checked({path:'/api/asset',token:auth.token,index});
+         const chunk=await res.arrayBuffer();
+         if(failed)return;
+         total+=chunk.byteLength;
+         requireThat(chunk.byteLength&&total<=m.bytes);
+         chunks[index]=chunk;announce('load',false,Math.floor(100*total/m.bytes));
+       }catch(err){failed=true;throw err}
+     }
+   }
+   await Promise.all(Array.from({length:Math.min(4,m.parts)},load));
+   requireThat(total===m.bytes);
+   announce('check');
+   const packed=new Blob(chunks);
+   const digest=await crypto.subtle.digest('SHA-256',await packed.arrayBuffer());
+   requireThat(Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')===m.hash.toLowerCase());
+   const reader=packed.stream().pipeThrough(new DecompressionStream('gzip')).getReader();
+   const decoder=new TextDecoder('utf-8',{fatal:true});
+   let length=0,source='';
+   try{
+     while(true){
+       const {done,value}=await reader.read();if(done)break;
+       length+=value.byteLength;requireThat(length<=64*1024*1024);
+       source+=decoder.decode(value,{stream:true});
+     }
+     source+=decoder.decode();
+   }catch{await reader.cancel().catch(()=>{});stop()}
+   return source;
+ }
+ function prepare(source,identity){
+   const marker='__VERIDIQA_BOOTSTRAP_41__';
+   requireThat(/^<!doctype html>/i.test(source)&&source.includes('<head>')&&source.includes('<script>'));
+   let profile;
+   if(identity.role==='participant'){
+     const {track,key,label}=identity;
+     requireThat(source.indexOf(marker)>=0&&source.indexOf(marker)===source.lastIndexOf(marker));
+     profile=JSON.stringify({track,key,label}).replace(/[<>&\u2028\u2029]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
+   }else requireThat(!source.includes(marker));
+   const nonce=btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(24))));
+   const csp=document.querySelector('meta[http-equiv="Content-Security-Policy"]').content.replace("script-src 'unsafe-inline'","script-src 'nonce-"+nonce+"' 'sha256-MMua3W1dKECI3iW/TXB8AayCyTwpaBxvEd2y295S78o=' 'sha256-rvtBmOEhF/J4hx8reJ7ObzGyq7h5ZDjzhxFaDMq8xls='");
+   const policies='<head><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><meta http-equiv="Content-Security-Policy" content="'+csp+'">';
+   source=source.replace('<head>',()=>policies).replace('<script>',()=>'<script nonce="'+nonce+'">')
+     .replaceAll("location.replace('/')","window.academy41Exit()").replaceAll("location.assign('/')","window.academy41Exit()")
+     .replace("destination=team===null ? '/#home' : '/?team='+lineKeys[team]+'#home'","destination='/academy/live/#home'")
+     .replace("let ar=/^ar\\b/i.test(navigator.language), page='overview'","let ar="+arabic+", page='overview'");
+   return profile?source.replace(marker,()=>profile):source;
+ }
+ function install(identity,token){
+   const {role,track,key}=identity;
+   const isMember=role==='participant';
+   let ended=false;
+   function exit(){
+     if(ended)return;
+     ended=true;
+     sessionClear(role,token);
+     document.documentElement.style.visibility='hidden';
+     location.replace(channel[role]+(document.documentElement.lang==='ar'?'?lang=ar':''));
+   }
+   Object.defineProperty(window,'academy41Identity',{value:Object.freeze(identity),configurable:false});
+   Object.defineProperty(window,'academy41Exit',{value:exit,configurable:false});
+   window.fetch=async (path,opts={})=>{
+     const allowed=isMember?['/api/state','/api/respond','/api/logout']:['/api/operator','/api/logout'];
+     if(ended||sessionStorage.getItem(store(role))!==token){
+       exit();return Response.json({error:'ACCOUNT_CHANGED'},{status:401});
+     }
+     if(!allowed.includes(path))return Response.json({error:'FORBIDDEN'},{status:403});
+     if(isMember){
+       const h=new Headers(opts.headers);
+       if(h.get('X-Academy-Participant')!==key||h.get('X-Academy-Track')!==String(track)){
+         return Response.json({error:'ACCOUNT_CHANGED'},{status:409});
+       }
+     }
+     const payload={path,token};
+     if(opts.body!==undefined)payload.data=JSON.parse(opts.body);
+     const result=await api(payload,opts.signal);
+     if(result.status===401||path==='/api/logout'&&result.ok)exit();
+     return result;
+   };
+   addEventListener('pagehide',()=>{document.documentElement.style.visibility='hidden'});
+   addEventListener('pageshow',ev=>{if(ev.persisted)location.reload()});
+   if(identity.mode==='test')document.addEventListener('DOMContentLoaded',()=>{
+     const flag=document.createElement('span');flag.id='test-mode-indicator';
+     flag.style.cssText='position:fixed;top:50%;right:0;z-index:2147483645;pointer-events:none;writing-mode:vertical-rl;font:600 12px/1.3 system-ui;color:#0b243d;background:#ffdc92;border-radius:8px 0 0 8px;padding:8px 3px;transform:translateY(-50%)';
+     flag.textContent='TEST · تجربة';document.body.append(flag);
+   },{once:true});
+ }
+ async function run(session=null){
+   if(busy)return;
+   const code=input.value.trim();input.value='';
+   if(!session&&!code){announce('missing',true);input.focus();return}
+   mode(true,session);
+   try{
+     requireThat(new URL(endpoint).protocol==='https:'&&globalThis.crypto?.subtle&&globalThis.DecompressionStream&&globalThis.AbortSignal?.timeout,'browser');
+     try{sessionStorage.setItem('academy.check','1');sessionStorage.removeItem('academy.check')}catch{stop('browser')}
+     if(!session){
+       announce('verify');
+       const login=await (await checked({path:'/api/login',data:{code}})).json();
+       requireThat(login&&Object.hasOwn(channel,login.role)&&typeof login.token==='string'&&login.token.length>=24&&login.token.length<=256);
+       session={role:login.role,token:login.token,key:login.key,track:login.track,mode:login.mode};
+       sessionStorage.setItem(store(login.role),login.token);
+       mode(true,session);
+     }
+     const {token,role}=session;
+     announce('lookup');
+     const auth=await (await checked({path:'/api/app',token})).json();
+     requireThat(auth&&role===auth.role&&['test','live'].includes(auth.mode),'expired');
+     if('mode' in session)requireThat(auth.mode===session.mode&&auth.key===session.key&&auth.track===session.track,'expired');
+     const {key,track,label}=auth;
+     if(role==='participant')requireThat(Number.isInteger(track)&&track>=0&&track<10&&typeof key==='string'&&key.length&&typeof label==='string'&&label.length,'expired');
+     const identity={role,mode:auth.mode,key,track,label};
+     const source=prepare(await getPayload({...auth,token}),identity);
+     requireThat(sessionStorage.getItem(store(role))===token,'expired');
+     history.replaceState(null,'',channel[role]+(arabic?'?lang=ar':''));
+     document.open();
+     install(identity,token);
+     document.write(source);
+     document.close();
+   }catch(err){
+     const reason=err.reason||'failed';
+     if(session&&['expired','invalid','browser'].includes(reason)){sessionClear(session.role,session.token);session=null}
+     mode(false,session);
+     announce(reason,true);
+     if(!session)input.focus();else el('retry').focus();
+   }
+ }
+ form.onsubmit=ev=>{ev.preventDefault();void run()};
+ el('retry').onclick=()=>void run(retrySession);
+ el('change').onclick=async()=>{
+   const old=retrySession;if(!old||busy)return;
+   mode(true,old);
+   try{await api({path:'/api/logout',token:old.token,data:{}},AbortSignal.timeout(4000))}catch{}
+   sessionClear(old.role,old.token);
+   mode(false);announce();input.focus();
  };
- async function openFile(files){
-  if(busy||!viewer.hidden)return;
-  if(files.length!==1)return announce('missing',true);
-  const file=files[0];
-  picker.value='';
-  if(!file.size||file.size>64*1024*1024)return announce('wrong',true);
-  if(!globalThis.crypto?.subtle)return announce('browser',true);
-  last=picker;
-  pending(true);
-  announce('read');
-  try{
-   const raw=await file.arrayBuffer();
-   const hash=await crypto.subtle.digest('SHA-256',raw);
-   const hex=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');
-   if(!expected.includes(hex))return announce('wrong',true);
-   show(new TextDecoder('utf-8',{fatal:true}).decode(raw));
-  }catch{announce('fileError',true)}
-  finally{pending(false)}
- }
- picker.onchange=()=>{if(picker.files.length)openFile(picker.files)};
- for(const action of ['dragover','drop'])window.addEventListener(action,e=>e.preventDefault());
- drop.ondragover=()=>drop.classList.add('active');
- drop.ondragleave=()=>drop.classList.remove('active');
- drop.ondrop=e=>{drop.classList.remove('active');openFile(e.dataTransfer.files)};
- lang.onclick=()=>{ar=!ar;localize()};
+ lang.onclick=()=>{arabic=!arabic;localize()};
  localize();
+ if(window.self!==window.top){announce('browser',true);return}
+ if(location.search||location.hash)history.replaceState(null,'',location.pathname+(arabic?'?lang=ar':''));
+ const role=dashboard?'organizer':'participant';
+ let saved='';
+ try{saved=sessionStorage.getItem(store(role))}catch{}
+ submit.disabled=false;
+ if(saved)void run({role,token:saved});
 })();
 </script>
 </body>
