@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-VR0MXflDvzNUBLGaE97uOz2QLzXT7GCbfhMq6ZaN4OM='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Amarox Academy</title>
+<meta name="description" content="Private team invitation · 3–24 January 2027">
+<meta property="og:title" content="Amarox Academy">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Private team invitation · 3–24 January 2027">
+<meta property="og:image" content="https://veridiqa.net/amarox55/card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VELA MASTER 55 · Amarox Academy · Private team invitation · 3–24 January 2027">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#081731">
+<link rel="icon" type="image/png" href="/amarox/academy/icon.png">
+<link rel="apple-touch-icon" href="/amarox/academy/icon.png">
+<style>
+body{background:#081731;color:#c6d5eb;margin:0;font:1rem/1.5 system-ui,sans-serif;min-height:100vh;min-height:100svh;display:grid;place-content:center;text-align:center}
+main{max-width:560px}img{display:block;width:100%;height:auto}p{margin:0;padding:.5em 1.25em;font-size:.94rem}
+</style>
+</head>
+<body>
+<main>
+<img src="card.png" alt="VELA MASTER 55 · Amarox Academy · Private team invitation · 3–24 January 2027" width="1200" height="630">
+<p id="status" role="status"></p>
+<noscript><p>Enable JavaScript and reopen your private invitation.</p></noscript>
+</main>
+<script>
+(async () => {
+  "use strict";
+  const here = "https://veridiqa.net/amarox55/";
+  const fragment = location.hash.slice(1);
+  const fallback = () => { document.getElementById("status").textContent = "Open the complete private link from your invitation."; };
+  try {
+    if (self !== top || location.origin + location.pathname !== here) return fallback();
+    if (location.hash || location.search) history.replaceState(null, "", location.pathname);
+    if (!/^[A-Za-z0-9_-]{22}$/.test(fragment)) return fallback();
+    const bytes = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+    const raw = bytes(fragment);
+    if (btoa(String.fromCharCode(...raw)).replace(/\+/g, "-").replace(/\//g, "_").slice(0,22) !== fragment) return fallback();
+    const key = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
+    const data = await crypto.subtle.decrypt({
+      name: "AES-GCM",
+      iv: bytes("OJdJ4vrqs0ld-eyi"),
+      additionalData: new TextEncoder().encode(here)
+    }, key, bytes("gWm2J6Q2U5GL7iliEKRqktDuFR7HSVRpcVNQOJ8AJ3VRqlr01Ut4GpoAZkE_vZKmh3_CWDQzyaUa0mQ"));
+    const invitation = new TextDecoder().decode(data);
+    if (!/^[A-Za-z0-9_-]{43}$/.test(invitation)) return fallback();
+    location.replace("https://veridiqa.net/academy/join/#" + invitation);
+  } catch { fallback(); }
+})();
+</script>
+</body>
+</html>
