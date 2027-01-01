@@ -1,7 +1,7 @@
 'use strict';
 // Only public, version-pinned files belonging to this page. No API, search, fragment, user or form data.
 const root=self.registration.scope;
-const digests={"": "1f2e31ed3065178e2d35988b8dfb799cefcf3a82550234ec8c098e6082b90ce1", "welcome/ar-720.bin": "6300b26b15d76d000750d0bbcd1791f7b43763e2811e5c2aafcc831a4f61cc89", "welcome/en-720.bin": "75548b200afab0e5217f79395d817b04746546bcf86e012f78545a8b43f9c7cd", "welcome/photos.bin": "e0bbee69b6958efcdf122c865fc6facd630dd958657b53a8b236a02b1db03a2e"};
+const digests={"": "619ef69595e26fba29f0c536509bd6ff7c699f2ef538646dfce2feac540b9808", "welcome/ar-720.bin": "6300b26b15d76d000750d0bbcd1791f7b43763e2811e5c2aafcc831a4f61cc89", "welcome/en-720.bin": "75548b200afab0e5217f79395d817b04746546bcf86e012f78545a8b43f9c7cd", "welcome/photos.bin": "e0bbee69b6958efcdf122c865fc6facd630dd958657b53a8b236a02b1db03a2e"};
 const prefix='amx-entry-v1-';
 const label=prefix+digests[''].slice(0,16);
 async function verified(response,expected){
