@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' blob: data:; script-src 'unsafe-inline'; connect-src https://jsroktftnrdxeynqpbue.supabase.co/functions/v1/amarox-academy-2027; frame-src 'none'; img-src blob: data:; font-src blob: data:; media-src blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="icon" href="data:,">
-<title>Academy · Veridiqa</title>
+<title>Amarox Academy · Team invitation</title>
 <style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#142e4b;background:#07182d;line-height:1.5;--gold:#f0cd86;--ink:#061b34;--blue:#1a476e}
 *{box-sizing:border-box}
@@ -90,6 +90,121 @@ html[lang=ar] h2{font-size:22px}
  #gate{padding-inline:max(16px,env(safe-area-inset-left))}
  #notice{font-size:13px}
 }
+#gate{grid-template-rows:auto 1fr;min-width:0;padding-bottom:max(22px,env(safe-area-inset-bottom))}
+#gate header{gap:8px}
+#gate h2{margin-bottom:13px}
+#gate main{padding-block:24px;align-self:center}
+#gate .eyebrow{letter-spacing:.1em}
+#gate #roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:14px}
+#roles button,#share,#resume,#openLink,#quick{font-weight:600;min-height:44px;line-height:1.25;border-radius:11px;font-size:15px;background:white;color:#174260;padding:8px;border:1px solid #b7c7d8}
+#roles button[aria-pressed=true]{background:#133d62;color:white;border-color:#133d62;box-shadow:inset 0 -3px #e5ba68}
+#gate #rules{padding-top:10px;color:#405b72;font-size:14px;line-height:1.4}
+#guestName,#inviteInput{border-radius:11px;min-height:46px;font:inherit;width:100%;padding:10px;color:#102e4f;background:#f2f6fb;border:1px solid #819ab3;font-size:16px}
+#displayLabel,.field[for=name]{margin-top:12px}
+#go,#retry,#openLink{margin-top:12px;min-height:48px;background:#0d456b;color:white}
+#openLink,#resume,#quick{width:100%;margin-top:9px}
+#gate #share{background:none;text-decoration:underline;text-underline-offset:3px;padding-inline:0;border:0}
+#gate .footer{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:0 12px;margin-top:8px}
+#gate details{font-size:14px;color:#45617b}
+#gate summary{cursor:pointer;line-height:1.4;padding-block:12px}
+#gate .bottom{margin:0 0 6px}
+#gate #recovery a{color:#174e78;display:block;font-weight:600;font-size:15px;margin-top:10px;line-height:1.5}
+#gate select{font-size:16px;max-width:100%;min-height:46px}
+#gate :is(input,select,button){touch-action:manipulation}
+#gate .intro{font-size:17px;line-height:1.45}
+#gate .field{margin-bottom:5px}
+#gate :is(main,section,form,header){min-width:0}
+#gate .brand{letter-spacing:.17em}
+#gate #status{margin-top:8px}
+#gate #chosen{margin-top:7px}
+#gate .panel{padding:clamp(18px,3vw,32px)}
+#gate [dir=auto]{overflow-wrap:anywhere}
+@media(max-width:760px),(max-height:560px) and (max-width:920px){
+ #gate{padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+ #gate main{padding:14px 0 0;grid-template-columns:100%;gap:14px;align-self:start;max-width:490px}
+ #gate header{max-width:490px}
+ #gate h1,html[lang=ar] #gate h1{font-size:clamp(34px,9vw,44px);line-height:1.2;margin:0 0 4px}
+ #gate .intro{font-size:15px;line-height:1.38}
+ #gate .eyebrow{display:none}
+ #gate .panel{padding:17px;border-radius:19px}
+ #gate h2,html[lang=ar] #gate h2{font-size:20px;margin-bottom:10px}
+ #gate #lang{min-height:44px}
+ #gate .brand{font-size:14px}
+ #gate .brand svg{width:32px;height:32px}
+ #gate :is(#roles button,#share,summary){font-size:14px}
+ #gate #roles{margin-bottom:11px}
+ #gate #roles button{padding:6px}
+ #gate .footer{margin-top:2px}
+}
+@media(max-height:670px) and (max-width:760px){
+ #gate main{gap:9px;padding-top:6px}
+ #gate .intro{display:none}
+ #gate h1,html[lang=ar] #gate h1{font-size:29px}
+ #gate .panel{padding:14px}
+}
+html[dir=rtl] #viewer .av-arrow{right:auto;left:15px}
+#viewer{width:min(920px,100%);min-width:0;justify-self:center;align-self:start;padding-block:20px;overflow-wrap:anywhere;color:#f6f9ff}
+#viewer *{box-sizing:border-box;min-width:0}
+#viewer button{display:block;min-height:44px;border:0;font:inherit;line-height:1.35;text-align:start;border-radius:12px;color:inherit;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+#viewer :is(button,select):focus-visible{outline:3px solid #54c6ec;outline-offset:3px}
+#viewer :is(.av-top,.av-counts,.av-when,.av-row,.av-date,.av-teams){display:flex;align-items:center;justify-content:space-between;gap:10px}
+#viewer .av-top{border-top:1px solid #ffffff33;font-size:.925rem}
+#viewer .av-return{flex:none;color:#f4d599;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+#viewer .av-identity{text-align:end;color:#dce7f5}
+#viewer .av-banner{padding-block:16px 20px}
+#viewer .av-month{font-size:.8rem;font-weight:650;letter-spacing:.1em;color:#f4d599}
+#viewer .av-heading{font:400 clamp(2rem,5vw,3.4rem)/1.2 Georgia,serif;letter-spacing:-.028em;margin:6px 0;color:white}
+[dir=rtl] #viewer .av-heading{font:650 clamp(1.65rem,5vw,2.5rem)/1.45 Tahoma,Arial,sans-serif}
+[dir=rtl] #viewer :is(.av-heading,.av-month){letter-spacing:normal}
+#viewer .av-policy{font-size:1rem;color:#d5e3f2}
+#viewer .av-selectors,#viewer .av-cards,#viewer .av-pager{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#viewer :is(.av-teams,.av-dates){font-size:1rem;color:#fff;border:1px solid #6d86a1;background:#122f4c;font-weight:600;width:100%;min-height:50px;padding:10px 14px;line-height:1.4;border-radius:12px}
+#viewer .av-edit{font-size:.875rem;color:#f4d599;font-weight:600}
+#viewer .av-options{background:#122f4c;border-radius:14px;padding:14px;margin-top:10px}
+#viewer .av-hint{font-size:.95rem;color:#e0e7ef;margin-bottom:10px}
+#viewer .av-grid{display:flex;flex-wrap:wrap;gap:7px}
+#viewer .av-chip{font-size:.95rem;flex:1 0 auto;text-align:center;color:#fff;border:1px solid #7391ab;padding:9px 12px}
+#viewer .av-chip[aria-pressed=true]{background:#ffdfa2;color:#0a2036;border-color:#ffdfa2;font-weight:650}
+#viewer .av-chip[aria-pressed=true]:before{content:'✓';margin-inline-end:5px}
+#viewer .av-counts{padding-block:15px;font-size:.92rem;color:#cfdef0;border-bottom:1px solid #ffffff32}
+#viewer .av-date{margin:0 0 10px;font-family:inherit;font-size:1.1rem;font-weight:650;line-height:1.4;justify-content:flex-start;flex-wrap:wrap}
+#viewer .av-proposed{padding:4px 8px;background:#4a3820;color:#ffdfa2;border-radius:7px;font-size:.875rem;font-weight:500}
+#viewer .av-day{margin-top:19px}
+#viewer .av-card{display:flex;flex-direction:column;align-items:start;position:relative;border-radius:15px;background:#fff;color:#081e38;padding:16px;padding-inline-end:38px;width:100%}
+#viewer .av-when{width:100%;justify-content:flex-start;flex-wrap:wrap;gap:6px 14px;font-size:.93rem;color:#126278;font-weight:650}
+#viewer .av-time{font-variant-numeric:tabular-nums;white-space:nowrap}
+#viewer .av-line{font-size:.91rem;color:#3a5472}
+#viewer .av-topic{display:block;font-size:1.14rem;font-weight:680;line-height:1.4;margin-top:5px}
+#viewer .av-trainer{display:block;font-size:.95rem;color:#405972;margin-top:4px}
+#viewer .av-arrow{position:absolute;inset-inline-end:15px;top:50%;transform:translateY(-50%);font-size:1.7rem;color:#49718c;direction:ltr}
+#viewer .av-foot{margin-top:20px;color:#d5e3f2;font-size:.95rem}
+#viewer .av-dialog{width:min(620px,calc(100% - 28px));max-width:none;max-height:85vh;max-height:85dvh;border-radius:20px;background:#fff;color:#0c243d;padding:clamp(16px,4vw,30px);border:0;margin:auto;overflow:auto;overscroll-behavior:contain}
+#viewer .av-dialog::backdrop{background:#051321d9}
+#viewer .av-row{font-size:.96rem;font-weight:600}
+#viewer .av-exit{padding-inline:16px;background:#eaf1f8;color:#103b60;font-weight:650}
+#viewer .av-summary{padding-block:24px}
+#viewer .av-summary .av-date{color:#445d73;font-size:1rem}
+#viewer .av-summary .av-topic{font-size:clamp(1.35rem,5vw,2rem);margin-block:15px;outline:0}
+#viewer .av-summary .av-trainer{font-size:1.12rem}
+#viewer .av-invite{color:#3a5271;font-size:1rem;border-top:1px solid #d9e3ed;padding-top:16px;margin-top:20px}
+#viewer .av-step{font-weight:650;color:white;background:#103b60;text-align:center;padding:10px 12px}
+#viewer .av-step:disabled{opacity:1;background:#e6edf4;color:#546375;cursor:default}
+@media (hover:hover){#viewer .av-card:hover{background:#e6f6ff}#viewer .av-chip:hover{border-color:#ffdfa2}}
+@media(max-width:680px){
+ #viewer{padding-block:10px 20px}
+ #viewer .av-banner{padding-block:8px 16px}
+ #viewer .av-cards{grid-template-columns:minmax(0,1fr)}
+ #viewer .av-teams,#viewer .av-dates{padding:8px 10px}
+ #viewer .av-selectors{gap:8px;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr)}
+ #viewer .av-teams{gap:4px}
+ #viewer .av-options{padding:10px}
+ #viewer .av-grid{gap:6px}
+ #viewer .av-chip{font-size:.91rem;padding:8px 10px}
+ #viewer .av-card{padding:13px;padding-inline-end:35px}
+ #viewer .av-top{font-size:.9rem}
+}
+@media(max-width:390px){#viewer .av-selectors{grid-template-columns:minmax(0,1fr)}}
+#viewer .av-top{flex-wrap:wrap;row-gap:0}#viewer .av-identity{min-width:0;overflow-wrap:anywhere}#viewer .av-top button{padding-block:6px}
 </style>
 </head>
 <body>
@@ -102,15 +217,28 @@ html[lang=ar] h2{font-size:22px}
  <section>
   <p class="eyebrow" data-copy="eyebrow">Team training</p>
   <h1 data-copy="title">Academy</h1>
-  <p class="intro" data-copy="intro">Choose only your own name. After your first response, use this browser on this device to return.</p>
+  <p class="intro" data-copy="intro">3–24 January 2027 · Microsoft Teams</p>
  </section>
  <section class="panel" aria-labelledby="heading">
   <h2 id="heading" data-copy="heading">Join your team</h2>
+  <div id="recovery" hidden>
+   <label class="field" for="inviteInput" data-copy="paste"></label>
+   <input id="inviteInput" type="password" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="1300">
+   <button type="button" id="openLink" data-copy="open"></button>
+   <a href="/academy/live/" data-copy="personal"></a>
+  </div>
   <form id="login" autocomplete="off" hidden>
+   <div id="roles" role="group" aria-labelledby="heading">
+    <button type="button" data-copy="participant"></button><button type="button" data-copy="guest"></button>
+    <button type="button" data-copy="manager"></button><button type="button" data-copy="organizer"></button>
+   </div>
    <label class="field" for="team" data-copy="team">Your team</label>
    <select id="team" autocomplete="off" required disabled></select>
-   <label class="field" for="name" data-copy="name">Your name</label>
+   <label class="field" id="displayLabel" for="guestName" data-copy="optional" hidden></label>
+   <input id="guestName" type="text" maxlength="55" autocomplete="off" dir="auto" hidden>
+   <label class="field" id="nameLabel" for="name" data-copy="name">Your name</label>
    <select id="name" autocomplete="off" required disabled></select>
+   <p id="rules"></p>
    <p id="chosen" aria-live="polite" dir="auto"></p>
    <button type="submit" id="go" aria-describedby="chosen notice" data-copy="go" disabled>Confirm and join</button>
   </form>
@@ -118,13 +246,15 @@ html[lang=ar] h2{font-size:22px}
   <p role="status" aria-live="polite" aria-atomic="true" id="status" tabindex="-1"></p>
   <button id="retry" type="button" data-copy="retry" hidden>Try again</button>
   <button id="change" type="button" data-copy="change" hidden>Choose another name</button>
-  <p class="bottom">
+  <button type="button" id="quick" data-copy="quick" hidden></button>
+  <div class="footer"><button id="share" type="button" hidden data-copy="share"></button>
+  <details><summary data-copy="privacy"></summary><p class="bottom">
    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></svg>
    <span id="notice" data-copy="notice"></span>
-  </p>
+  </p></details></div>
   <noscript>Enable JavaScript to sign in. فعّل جافاسكريبت لتسجيل الدخول.</noscript>
  </section>
-</main>
+</main><div id="viewer" hidden></div>
 </div>
 <script>
 'use strict';
@@ -143,22 +273,40 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
  const team=el('team'),nameField=el('name'),lang=el('lang'),form=el('login'),submit=el('go'),status=el('status'),progress=el('progress');
  const namespace='veridiqa.academy.2027.join.',linkKey=namespace+'link',sessionKey=namespace+'session';
  const invitationPattern=/^[A-Za-z0-9_-]{43}$/;
- const trackOrder=[0,1,2,3,4,5,7,6,9];
+ const trackOrder=[0,1,2,3,4,5,8,7,6,9];
  let people=new Map(),ticket='',deviceSlot='',eventMode='',scope='',busy=false,replaced=false;
  let state='',pct=null,retrySession=null,invitation='';
+ const memory=new Map()
+ const tab={
+   getItem(k){try{const v=sessionStorage.getItem(k);if(v!==null)return v}catch{}return memory.get(k)??null},
+   setItem(k,v){memory.set(k,v);try{sessionStorage.setItem(k,v)}catch{}},
+   removeItem(k){memory.delete(k);try{sessionStorage.removeItem(k)}catch{}}
+ }
  const dictionary={
    eyebrow:['Team training','تدريب الفريق'],
    title:['Academy','الأكاديمية'],
-   intro:['Choose only your own name. After your first response, use this browser on this device to return.','اختر اسمك أنت فقط. بعد إرسال أول رد، عُد باستخدام المتصفح نفسه على هذا الجهاز.'],
-   heading:['Join your team','انضم إلى فريقك'],
+   intro:['3–24 January 2027 · Microsoft Teams','٣–٢٤ يناير ٢٠٢٧ · مايكروسوفت تيمز'],
+   heading:['How are you joining?','كيف ترغب في الانضمام؟'],
+   participant:['Team member','عضو الفريق'],guest:['Guest','ضيف'],manager:['Manager','مدير'],organizer:['Organizer','منظّم'],
+   optional:['Display name (optional)','الاسم المعروض (اختياري)'],
+   share:['Share team link','مشاركة رابط الفريق'],privacy:['Privacy','الخصوصية'],
+   own:['Choose only your name. Return on this browser after your first response.','اختر اسمك فقط. عُد من المتصفح نفسه بعد أول رد.'],
+   gov:['Government sessions are open for viewing. Attendance is not recorded.','يمكنك استعراض جلسات الفريق الحكومي دون تسجيل الحضور.'],
+   viewRules:['View any team or combine several teams. No attendance or responses are recorded.','اعرض فريقًا واحدًا أو عدة فرق معًا. لن يُسجّل الحضور أو الردود.'],
+   all:['All teams','جميع الفرق'],view:['View sessions','عرض الجلسات'],quick:['View sessions without signing in','عرض الجلسات دون تسجيل الدخول'],
+   paste:['Paste the full team invitation link','الصق رابط دعوة الفريق كاملًا'],open:['Open invitation','فتح الدعوة'],personal:['I have a personal code','لديّ رمز شخصي'],
+   access:['Open your team invitation','افتح دعوة الفريق'],
+   storage:['Allow browser storage to sign in, or view sessions as a guest.','فعّل التخزين في المتصفح لتسجيل الدخول أو اعرض الجلسات كضيف.'],
+   reassigned:['Select your assigned team and your own name, or choose Guest to view sessions.','اختر فريقك واسمك أو اختر ضيفًا لعرض الجلسات.'],
+   resume:['Choose your name to reconnect. Your previous responses are saved.','اختر اسمك للعودة. ردودك السابقة محفوظة.'],
    team:['Your team','فريقك'],name:['Your name','اسمك'],
    selectTeam:['Select your team','اختر فريقك'],selectName:['Select your name','اختر اسمك'],
    first:['Select a team first','اختر فريقك أولًا'],
    confirm:['I am ','أنا '],go:['Confirm and join','تأكيد الاسم والانضمام'],
    notice:['The organizer receives your check-ins, ratings, surveys, votes, questions, comments, scores and activities. Responses are stored in Sydney, Australia. Leave out personal and patient details. Keep this team link private.','يتلقّى المنظّم سجلات الحضور والتقييمات والاستبيانات والأصوات والأسئلة والتعليقات والنتائج والأنشطة. تُحفظ الردود في سيدني بأستراليا. تجنّب ذكر المعلومات الشخصية أو بيانات المرضى. حافظ على خصوصية رابط الفريق.'],
    verify:['Opening your team list…','جارٍ فتح قائمة الفرق…'],
-   invalid:['Open the full invitation link sent by your organizer. If it no longer works, ask for a new link.','افتح رابط الدعوة الكامل الذي أرسله المنظّم. إذا لم يعمل، اطلب رابطًا جديدًا.'],
-   expired:['Your session ended. Select your team and name again.','انتهت الجلسة. اختر فريقك واسمك من جديد.'],
+   invalid:['Use the original invitation from your message. The address copied after sign-in does not include the invitation.','استخدم رابط الدعوة الأصلي من الرسالة. العنوان المنسوخ بعد الدخول لا يحتوي على الدعوة.'],
+   expired:['Please reconnect using your own name. You can also view sessions as a guest.','اختر اسمك لإعادة الاتصال أو اعرض الجلسات كضيف.'],
    bound:['Return to the browser and device you used for your first response, or ask the organizer to release your device.','ارجع إلى المتصفح والجهاز اللذين استخدمتهما لإرسال أول رد، أو اطلب من المنظّم إلغاء ربط الجهاز.'],
    browser:['Open your full invitation in an up-to-date browser with storage enabled.','افتح رابط الدعوة الكامل في متصفح حديث مع تفعيل التخزين.'],
    change:['Choose another name','اختر اسمًا آخر'],
@@ -174,7 +322,7 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
  const t=id=>dictionary[id][arabic?1:0];
  function announce(key='',failed=false,value=null){
    state=key;pct=value;
-   status.classList.toggle('fail',failed);
+   status.classList.toggle('fail',failed);el('quick').hidden=!people.size||busy||guestMode||!failed;
    status.textContent=key?t(key)+(value===null?'':' '+value+'%'):'';
    if(value===null)progress.removeAttribute('value');else progress.value=value;
  }
@@ -185,7 +333,8 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
    lang.lang=arabic?'en':'ar';lang.dir=arabic?'ltr':'rtl';
    lang.textContent=arabic?'English':'العربية';
    document.querySelectorAll('[data-copy]').forEach(n=>n.textContent=t(n.dataset.copy));
-   fields();
+   fields();if(viewLanguage)viewLanguage(arabic,t(role==='participant'?'guest':role));
+   if(!el('recovery').hidden)el('heading').textContent=t('access')
    announce(state,status.classList.contains('fail'),pct);
  }
  function stop(reason='damaged'){throw Object.assign(new Error('Academy'),{reason})}
@@ -200,6 +349,7 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
    nameField.disabled=team.disabled||team.value==='';
    submit.disabled=busy||!selected;
    el('chosen').textContent=selected?t('confirm')+people.get(selected.key).name:'';
+   updateForm();
  }
  function names(preserve=''){
    const active=team.value!=='';
@@ -217,8 +367,9 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
  function fields(){
    const track=team.value,key=nameField.value;
    team.replaceChildren(new Option(t('selectTeam'),''));
+   if(role!=='participant')team.add(new Option(t('all'),'-1'))
    for(const index of trackOrder){
-     if([...people.values()].some(person=>person.tracks.includes(index)))team.add(new Option(teams[index][arabic?1:0],String(index)));
+     if(programme.some(s=>s.line===index)||[...people.values()].some(person=>person.tracks.includes(index)))team.add(new Option(teams[index][arabic?1:0],String(index)));
    }
    team.value=track;names(key);
  }
@@ -238,13 +389,13 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
  }
  async function sha(bytes){return new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))}
  function current(){
-   try{return !replaced&&invitation&&sessionStorage.getItem(linkKey)===invitation}catch{return false}
+   try{return !replaced&&invitation&&tab.getItem(linkKey)===invitation}catch{return false}
  }
  function saved(){
-   try{return JSON.parse(sessionStorage.getItem(sessionKey))}catch{return null}
+   try{return JSON.parse(tab.getItem(sessionKey))}catch{return null}
  }
  function forget(token){
-   try{if(!token||saved()?.token===token)sessionStorage.removeItem(sessionKey)}catch{}
+   try{if(!token||saved()?.token===token)tab.removeItem(sessionKey)}catch{}
  }
  function newLink(event){
    const next=location.hash.slice(1);
@@ -254,8 +405,8 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
    document.documentElement.style.visibility='hidden';
    try{
      history.replaceState(null,'',cleanPath());
-     forget();sessionStorage.removeItem(linkKey);
-     if(invitationPattern.test(next))sessionStorage.setItem(linkKey,next);
+     forget();tab.removeItem(linkKey);
+     if(invitationPattern.test(next))tab.setItem(linkKey,next);
    }finally{location.reload()}
  }
  function trackLink(){
@@ -263,8 +414,8 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
    addEventListener('popstate',newLink,true);
  }
  async function api(payload,signal){
-   const res=await native(endpoint,{method:'POST',credentials:'omit',mode:'cors',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',
-     headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:signal||AbortSignal.timeout(45000)});
+   const res=await native(endpoint+'?forceFunctionRegion=ap-southeast-2',{method:'POST',credentials:'omit',mode:'cors',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',
+     headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:signal||AbortSignal.timeout(payload.path==='/api/directory'?11000:payload.path==='/api/join'?16000:35000)});
    return res;
  }
  async function isBound(response){
@@ -277,6 +428,7 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
    requireThat(current(),'expired');
    if(res.status===429)stop('limited');
    if(await isBound(res))stop('bound');
+   if(res.status===403&&payload.path==='/api/join')stop('reassigned')
    if([400,401,403,404,410].includes(res.status))stop(payload.path==='/api/directory'?'invalid':'expired');
    if(!res.ok)stop('unavailable');
    return res;
@@ -287,7 +439,9 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
    ticket=encode(await sha(bytes));
    scope=encode(await sha(decode(ticket)));
    deviceSlot=namespace+'device.'+scope;
-   const data=await (await checked({path:'/api/directory',data:{ticket}})).json();
+   const data=await (await checked({path:'/api/directory',mobile:true,data:{ticket}})).json();
+   programme=Array.isArray(data.programme)?data.programme:[];
+   requireThat(programme.length>0,'unavailable');
    const {sealed,mode}=data;
    requireThat(['live','test'].includes(mode)&&typeof sealed==='string'&&sealed.length<=1048576&&/^[A-Za-z0-9_-]+$/.test(sealed),'invalid');
    const key=await crypto.subtle.importKey('raw',bytes,{name:'AES-GCM'},false,['decrypt']);
@@ -312,12 +466,12 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
  function getDevice(create=false){
    try{
      let device=localStorage.getItem(deviceSlot);
-     if(!device&&create){
+     if(create&&(!device||!invitationPattern.test(device))){
        localStorage.setItem(deviceSlot,encode(crypto.getRandomValues(new Uint8Array(32))));
        device=localStorage.getItem(deviceSlot);
      }
      return device&&invitationPattern.test(device)?device:null;
-   }catch{stop('browser')}
+   }catch{stop('storage')}
  }
  function match(response,selection){
    return response?.shared===true&&response.role==='participant'&&response.mode===eventMode&&
@@ -342,7 +496,7 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
      while(cursor<m.parts&&!failed){
        const index=cursor++;
        try{
-         const res=await checked({path:'/api/asset',token:auth.token,index});
+         const res=await checked({path:'/api/asset',token:auth.token,index,mobile:true});
          const chunk=await res.arrayBuffer();
          if(failed)return;
          total+=chunk.byteLength;
@@ -415,6 +569,15 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
    trackLink();
    Object.defineProperty(window,'academy41Identity',{value:Object.freeze(identity),configurable:false});
    Object.defineProperty(window,'academy41Exit',{value:exit,configurable:false});
+   Object.defineProperty(window,'academyMobileAsset',{value:async index=>{
+     if(ended||!Number.isInteger(index)||!(active(session,device)))throw Error('Sign in')
+     const result=await checked({path:'/api/media',token,index,mobile:true})
+     const buffer=await result.arrayBuffer()
+     if(ended||!(active(session,device)))throw Error('Session changed')
+     return buffer
+   }})
+   Object.defineProperty(window,'academyShare',{value:shareInvite})
+   let reading=null
    window.fetch=async (path,opts={})=>{
      if(ended||!active(session,device)){
        exit();return Response.json({error:'ACCOUNT_CHANGED'},{status:401});
@@ -426,7 +589,19 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
      }
      const payload={path,token};
      if(opts.body!==undefined)payload.data=JSON.parse(opts.body);
-     const result=await api(payload,opts.signal);
+     let result
+     if(path==='/api/state'){
+       if(!reading){
+         const task=api(payload,AbortSignal.timeout(8000))
+         reading=task
+         task.then(()=>{if(reading===task)reading=null},()=>{if(reading===task)reading=null})
+       }
+       result=(await reading).clone()
+       if(opts.signal?.aborted)throw new DOMException('Cancelled','AbortError')
+     }else{
+       if(path!=='/api/respond'||payload.data?.kind!=='activity')reading=null
+       result=await api(payload,opts.signal)
+     }
      if(await isBound(result))exit('bound');
      else if(result.status===401||path==='/api/logout'&&result.ok)exit();
      return result;
@@ -441,24 +616,26 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
  }
  async function run(session=null){
    if(busy||replaced)return;
+   if(!session&&guestMode)return viewSessions()
+   let opened=null;
    const selected=session||selection();
    if(!selected)return;
    mode(true,session);announce('lookup');
    try{
-     const device=getDevice(!session);
-     requireThat(device,session?'expired':'browser');
+     requireThat(globalThis.DecompressionStream,'browser');const device=getDevice(!session);
+     requireThat(device,session?'expired':'storage');
      const deviceHash=encode(await sha(decode(device)));
      if(!session){
        const {key,track}=selected;
-       const login=await (await checked({path:'/api/join',data:{ticket,device,key,track}})).json();
+       const login=await (await checked({path:'/api/join',mobile:true,data:{ticket,device,key,track}})).json();
        requireThat(current()&&match(login,selected)&&validToken(login.token)&&getDevice()===device,'expired');
-       session={token:login.token,role:'participant',shared:true,key,track,mode:eventMode,scope,deviceHash};
-       try{sessionStorage.setItem(sessionKey,JSON.stringify(session))}catch{stop('browser')}
+       opened=login;session={token:login.token,role:'participant',shared:true,key,track,mode:eventMode,scope,deviceHash};
+       try{tab.setItem(sessionKey,JSON.stringify(session))}catch{stop('browser')}
        mode(true,session);
      }
      const {token,key,track}=session;
      requireThat(validToken(token)&&match(session,selected)&&session.scope===scope&&session.deviceHash===deviceHash&&active(session,device),'expired');
-     const auth=await (await checked({path:'/api/app',token})).json();
+     const auth=opened?.manifest?opened:await (await checked({path:'/api/app',token,mobile:true})).json();
      requireThat(match(auth,session)&&active(session,device),'expired');
      const identity={key,role:'participant',track,label:people.get(key).name,shared:true,mode:eventMode};
      const source=prepare(await getPayload({...auth,token}),identity);
@@ -474,7 +651,10 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
      if(replaced)return;
      const reason=err.reason||'failed';
      if(session&&['expired','invalid','browser','bound'].includes(reason)){forget(session.token);session=null}
-     mode(false,session);announce(reason,true);
+     mode(false,session);
+     if(!session&&reason==='expired'&&people.get(selected.key)?.tracks.includes(selected.track)){
+        team.value=String(selected.track);names(selected.key);announce('resume',true)
+     }else announce(reason,true);
      if(session)el('retry').focus();else status.focus();
    }
  }
@@ -482,15 +662,18 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
    if(busy||replaced)return;
    mode(true);announce('verify');
    try{
-     requireThat(window.self===window.top&&onEntry&&cleared&&new URL(endpoint).protocol==='https:'&&globalThis.crypto?.subtle&&globalThis.DecompressionStream&&globalThis.AbortSignal?.timeout,'browser');
+     requireThat(window.self===window.top&&onEntry&&cleared&&new URL(endpoint).protocol==='https:'&&globalThis.crypto?.subtle,'browser');
+     if(!AbortSignal.timeout)AbortSignal.timeout=ms=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal}
+     el('heading').textContent=t('heading')
+     incoming=incoming.replace(/^invite=/,'').replace(/[.,،]+$/,'')
      try{
-       const before=sessionStorage.getItem(linkKey);
+       
        if(incoming&&!/^[a-z][a-z0-9_-]{0,30}$/i.test(incoming)){
-         if(before!==incoming)forget();
-         sessionStorage.removeItem(linkKey);
-         if(invitationPattern.test(incoming))sessionStorage.setItem(linkKey,incoming);
+         forget();
+         tab.removeItem(linkKey);
+         if(invitationPattern.test(incoming))tab.setItem(linkKey,incoming);
        }
-       incoming='';invitation=sessionStorage.getItem(linkKey)||'';
+       incoming='';invitation=tab.getItem(linkKey)||'';
      }catch{stop('browser')}
      requireThat(invitationPattern.test(invitation),'invalid');
      await directory();
@@ -500,11 +683,212 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
    }catch(err){
      if(replaced)return;
      const reason=err.reason||'failed';
-     if(reason==='invalid'){forget();try{sessionStorage.removeItem(linkKey)}catch{}}
+     if(reason==='invalid'){el('recovery').hidden=false;el('heading').textContent=t('access');forget();try{tab.removeItem(linkKey)}catch{}}
      mode(false,null,!['invalid','browser'].includes(reason));announce(reason,true);
    }
  }
- team.onchange=()=>{announce();names()};
+function showViewer(root,rows,track,role,label,arabic,onClose){
+  'use strict';
+  const order=[0,1,2,3,4,5,7,6,9,8];
+  const en=['Line 1','Line 2','Line 3','Line 4','Line 5','Line 6','Pharmacy Rx Line','Specialty','Government','OTC'];
+  const ar=['الخط ١','الخط ٢','الخط ٣','الخط ٤','الخط ٥','الخط ٦','خط وصفات الصيدليات','التخصصات','المبيعات الحكومية','الأدوية دون وصفة'];
+  const title=n=>(arabic?ar:en)[n];
+  const t=(a,b)=>arabic?b:a;
+  const number=n=>String(n).replace(/[0-9]/g,d=>arabic?'٠١٢٣٤٥٦٧٨٩'[d]:d);
+  const calendar=d=>new Intl.DateTimeFormat(t('en-GB','ar-EG'),{weekday:'long',day:'numeric',month:'long',timeZone:'UTC',calendar:'gregory'}).format(Date.UTC(2027,0,d));
+  const initial=Array.isArray(track)?track:[track];
+  const selected=new Set(order.filter(n=>initial.includes(n)));
+  if(!selected.size)order.forEach(n=>selected.add(n));
+  const itinerary=rows.slice().sort((a,b)=>a.day-b.day||a.hours.localeCompare(b.hours)||order.indexOf(a.line)-order.indexOf(b.line));
+  let date=0,expanded=false,detail=null;
+  function el(parent,tag,cls,txt){
+    const node=document.createElement(tag);
+    if(cls)node.className='av-'+cls;
+    if(txt!==undefined)node.textContent=txt;
+    if(parent)parent.append(node);
+    return node;
+  }
+  function button(parent,cls,txt,fn){
+    const b=el(parent,'button',cls,txt);
+    b.type='button';b.addEventListener('click',fn);
+    return b;
+  }
+  function draw(focus){
+    const frame=document.createDocumentFragment();
+    const mine=itinerary.filter(r=>selected.has(r.line));
+    const days=[...new Set(mine.map(r=>r.day))];
+    if(!days.includes(date))date=0;
+    const shown=date?mine.filter(r=>r.day===date):mine;
+    const top=el(frame,'div','top');
+    button(top,'return',t('Back to sign-in','العودة إلى الدخول'),onClose);
+    if(eventMode==='live')button(top,'return',t('Share','مشاركة'),shareInvite)
+    const who=el(top,'span','identity');
+    if(label){el(who,'bdi','label',label);who.append(' · ')}
+    el(who,'bdi','role',role);
+    const banner=el(frame,'div','banner');
+    el(banner,'p','month',t('AMAROX ACADEMY   /   JANUARY 2027','أكاديمية أماروكس   /   يناير ٢٠٢٧'));
+    el(banner,'h2','heading',t('Training schedule','جدول التدريب'));
+    el(banner,'p','policy',t('View only. Attendance is not recorded.','للمشاهدة فقط. لا يُسجّل الحضور.'));
+    const filter=el(frame,'div','filter');
+    const header=el(filter,'div','selectors');
+    const all=selected.size===order.length;
+    const summary=all?t('All teams','كل الفرق'):selected.size===1?title([...selected][0]):t('Teams selected · ','الفرق المحددة · ')+number(selected.size);
+    const edit=button(header,'teams','',()=>{expanded=!expanded;draw('.av-teams')});
+    el(edit,'span','selection',summary);
+    el(edit,'span','edit',expanded?t('Done','تم'):t('Change','تغيير'));
+    edit.setAttribute('aria-expanded',String(expanded));
+    edit.setAttribute('aria-controls','av-team-options');
+    const dates=el(header,'select','dates');
+    dates.setAttribute('aria-label',t('Training date','تاريخ التدريب'));
+    [0,...days].forEach(day=>{
+      const option=el(dates,'option','',day?calendar(day):t('All dates','كل التواريخ'));
+      option.value=String(day);option.selected=day===date;
+    });
+    dates.addEventListener('change',()=>{date=Number(dates.value);expanded=false;draw('.av-dates')});
+    const panel=el(filter,'div','options');
+    panel.id='av-team-options';panel.hidden=!expanded;
+    if(expanded){
+      el(panel,'p','hint',all?t('Select a team to narrow the list.','اختر فريقًا لعرض جلساته.'):t('Choose one or more teams.','اختر فريقًا أو أكثر.'));
+      const grid=el(panel,'div','grid');
+      [-1,...order].forEach(n=>{
+        const b=button(grid,'chip',n===-1?t('All teams','كل الفرق'):title(n),()=>{
+          if(n===-1||(selected.has(n)&&selected.size===1))order.forEach(i=>selected.add(i));
+          else if(all){selected.clear();selected.add(n)}
+          else if(selected.has(n))selected.delete(n);
+          else selected.add(n);
+          date=0;draw('[data-av-team="'+n+'"]');
+        });
+        b.dataset.avTeam=String(n);
+        b.setAttribute('aria-pressed',String(n===-1?all:!all&&selected.has(n)));
+      });
+    }
+    const counts=el(frame,'div','counts');
+    counts.setAttribute('role','status');
+    el(counts,'span','total',t('Sessions · ','الجلسات · ')+number(shown.length));
+    el(counts,'span','zone',t('Riyadh time','بتوقيت الرياض'));
+    const list=el(frame,'div','list');
+    const cardContents=(node,row)=>{
+      const when=el(node,'span','when');
+      el(when,'bdi','time',row.hours).dir='ltr';
+      el(when,'span','line',title(row.line));
+      el(node,'bdi','topic',arabic?row.ar:row.title);
+      if(row.owner){
+        const owner=el(node,'span','trainer');
+        el(owner,'bdi','name',row.owner==='Line managers'?t('Line managers','مديرو الخطوط'):row.owner);
+      }
+    };
+    const zoom=el(null,'dialog','dialog');
+    zoom.setAttribute('aria-labelledby','av-topic');
+    const display=index=>{
+      detail=index;
+      const row=shown[index];
+      zoom.replaceChildren();
+      const bar=el(zoom,'div','row');
+      el(bar,'span','position',t('Session ','جلسة ')+number(index+1)+' / '+number(shown.length));
+      const close=button(bar,'exit',t('Close','إغلاق'),()=>zoom.close());
+      const area=el(zoom,'div','summary');
+      el(area,'p','date',calendar(row.day)+(row.proposed?t(' · Proposed',' · مقترح'):''));
+      cardContents(area,row);
+      const topic=area.querySelector('.av-topic');
+      topic.id='av-topic';topic.setAttribute('aria-live','polite');
+      el(area,'p','invite',t('Open the Teams invitation from your organizer to join.','للانضمام، افتح دعوة Teams التي أرسلها المنظّم.'));
+      const step=el(zoom,'div','pager');
+      const prev=button(step,'step',t('Previous','السابق'),()=>display(index-1));
+      const next=button(step,'step',t('Next','التالي'),()=>display(index+1));
+      prev.disabled=index===0;next.disabled=index===shown.length-1;
+      if(!zoom.open){zoom.showModal();close.focus({preventScroll:true})}
+      else topic.tabIndex=-1,topic.focus({preventScroll:true});
+      zoom.scrollTop=0;
+    };
+    zoom.addEventListener('close',()=>{detail=null});
+    zoom.addEventListener('keydown',ev=>{
+      if(!['ArrowLeft','ArrowRight'].includes(ev.key))return;
+      const to=detail+(ev.key===t('ArrowRight','ArrowLeft')?1:-1);
+      if(to>=0&&to<shown.length){ev.preventDefault();display(to)}
+    });
+    let previousDay=null,group;
+    shown.forEach((row,index)=>{
+      if(row.day!==previousDay){
+        previousDay=row.day;
+        const day=el(list,'section','day');
+        const h=el(day,'h3','date',calendar(row.day));
+        if(row.proposed)el(h,'span','proposed',t('Proposed date','تاريخ مقترح'));
+        group=el(day,'div','cards');
+      }
+      const card=button(group,'card','',()=>display(index));
+      card.setAttribute('aria-haspopup','dialog');
+      cardContents(card,row);
+      el(card,'span','arrow',t('›','‹')).setAttribute('aria-hidden','true');
+    });
+    el(frame,'p','foot',t('Use the Teams invitation from your organizer to join a session.','للانضمام إلى الجلسة، افتح دعوة Teams التي أرسلها المنظّم.'));
+    frame.append(zoom);
+    root.replaceChildren(frame);
+    if(focus)root.querySelector(focus)?.focus({preventScroll:true});
+    if(detail!==null)display(detail);
+  }
+  draw();
+  return (inArabic,localizedRole)=>{arabic=inArabic;role=localizedRole;draw()};
+}
+
+ const roleButtons=[...document.querySelectorAll('#roles button')],viewer=el('viewer')
+ let role='participant',programme=[],viewLanguage,guestMode=false
+ const main=document.querySelector('main')
+ function roleSet(next){
+   if(busy)return
+   role=next;announce()
+   if(role==='participant'&&['-1','8'].includes(team.value))team.value=''
+   if(role!=='participant'&&team.value==='')team.value='-1'
+   nameField.value='';fields()
+   if(role!=='participant'&&team.value===''){team.value='-1';names()}
+ }
+ roleButtons.forEach(b=>b.onclick=()=>roleSet(b.dataset.copy))
+ function updateForm(){
+   const gov=team.value==='8',empty=team.value!==''&&![...people.values()].some(p=>p.tracks.includes(Number(team.value)))
+   guestMode=role!=='participant'||gov||empty
+   const r=guestMode&&role==='participant'?'guest':role
+   roleButtons.forEach(b=>{b.disabled=busy;b.setAttribute('aria-pressed',String(b.dataset.copy===r))})
+   el('displayLabel').hidden=el('guestName').hidden=!guestMode
+   nameField.hidden=el('nameLabel').hidden=guestMode
+   nameField.disabled=nameField.disabled||guestMode
+   el('go').textContent=t(guestMode?'view':'go')
+   el('rules').textContent=t(guestMode?(gov?'gov':'viewRules'):'own')
+   if(guestMode){submit.disabled=busy||team.value===''||!programme.length;el('chosen').textContent=''}
+   el('share').hidden=!people.size||busy||eventMode!=='live'
+   el('quick').hidden=!people.size||busy||guestMode||!status.classList.contains('fail')
+ }
+ function viewSessions(){
+   if(!current()||!programme.length||busy||team.value==='')return
+   const who=()=>t(role==='participant'?'guest':role)
+   main.hidden=true; viewer.hidden=false
+   viewLanguage=showViewer(viewer,programme,Number(team.value),who(),el('guestName').value.trim(),arabic,()=>{
+     viewer.replaceChildren();viewer.hidden=true;main.hidden=false;viewLanguage=null;scrollTo(0,0);team.focus()
+   })
+   scrollTo(0,0)
+ }
+ el('quick').onclick=()=>{roleSet('guest');viewSessions()}
+ async function shareInvite(){
+   if(!current()||eventMode!=='live')return
+   const url='https://veridiqa.net/academy/join/#'+invitation
+   const a=document.documentElement.lang==='ar'
+   if(navigator.share)try{await navigator.share({title:a?'أكاديمية أماروكس':'Amarox Academy',url});return}catch(e){if(e.name==='AbortError')return}
+   try{await navigator.clipboard.writeText(url);alert(a?'تم نسخ رابط الفريق. شاركه مع الزملاء المدعوين فقط.':'Team link copied. Share only with invited colleagues.')}
+   catch{prompt(a?'انسخ رابط الفريق للزملاء المدعوين فقط.':'Copy the team link for invited colleagues only.',url)}
+ }
+ el('share').onclick=shareInvite
+ function parseInvite(value){
+   const s=value.trim().replace(/[\u200B-\u200F\uFEFF]/g,'')
+   const m=s.match(/(?:^|\s)(https:\/\/veridiqa\.net\/academy\/join\/?(?:\?lang=(?:ar|en))?#(?:invite=)?[a-zA-Z0-9_-]{43})(?:$|[\s.,،])/i)
+   return m?m[1].split('#')[1].replace(/^invite=/,''):''
+ }
+ el('openLink').onclick=()=>{
+   const code=parseInvite(el('inviteInput').value)
+   el('inviteInput').value=''
+   if(!code){announce('invalid',true);return}
+   incoming=code;el('recovery').hidden=true;void init()
+ }
+ el('inviteInput').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();el('openLink').click()}}
+
+ team.onchange=()=>{announce();if(team.value==='8'&&role==='participant'){role='guest';fields()}else names()};
  nameField.onchange=()=>{announce();ready()};
  form.onsubmit=event=>{event.preventDefault();void run()};
  el('retry').onclick=()=>retrySession?void run(retrySession):void init();
