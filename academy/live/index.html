@@ -227,7 +227,7 @@ html[lang=ar] .eyebrow{font-size:16px}
    if(identity.role==='participant'){
      const {track,key,label}=identity;
      requireThat(source.indexOf(marker)>=0&&source.indexOf(marker)===source.lastIndexOf(marker));
-     profile=JSON.stringify({track,key,label}).replace(/[<>&\u2028\u2029]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
+     profile=JSON.stringify({track,key,label,city:identity.city,cityScope:identity.cityScope}).replace(/[<>&\u2028\u2029]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
    }else requireThat(!source.includes(marker));
    const nonce=btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(24))));
    const csp=document.querySelector('meta[http-equiv="Content-Security-Policy"]').content.replace("script-src 'unsafe-inline'","script-src 'nonce-"+nonce+"' 'sha256-MMua3W1dKECI3iW/TXB8AayCyTwpaBxvEd2y295S78o=' 'sha256-rvtBmOEhF/J4hx8reJ7ObzGyq7h5ZDjzhxFaDMq8xls='");
@@ -322,6 +322,12 @@ html[lang=ar] .eyebrow{font-size:16px}
      const {key,track,label}=auth;
      if(role==='participant')requireThat(Number.isInteger(track)&&track>=0&&track<10&&typeof key==='string'&&key.length&&typeof label==='string'&&label.length,'expired');
      const identity={role,mode:auth.mode,key,track,label};
+     if(identity.role==='participant'){
+       // Use only the verified response for this assignment. Do not keep a roster on the phone.
+       identity.city=identity.mode==='live'&&/^[a-z]{2,24}$/.test(auth.city||'')?auth.city:'';
+       const bytes=new TextEncoder().encode('academy-city-v1|'+token+'|'+identity.track+'|'+identity.key);
+       identity.cityScope=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
+     }
      const source=prepare(await getPayload({...auth,token}),identity);
      requireThat(sessionStorage.getItem(store(role))===token,'expired');
      history.replaceState(null,'',channel[role]+(arabic?'?lang=ar':''));

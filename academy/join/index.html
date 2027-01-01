@@ -273,7 +273,8 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
  const team=el('team'),nameField=el('name'),lang=el('lang'),form=el('login'),submit=el('go'),status=el('status'),progress=el('progress');
  const namespace='veridiqa.academy.2027.join.',linkKey=namespace+'link',sessionKey=namespace+'session';
  const invitationPattern=/^[A-Za-z0-9_-]{43}$/;
- const trackOrder=[0,1,2,3,4,5,8,7,6,9];
+ // Team numbers are stored in invitations and attendance. Only display order changes.
+ const trackOrder=Object.freeze([8,0,1,2,3,4,5,7,6,9]);
  let people=new Map(),ticket='',deviceSlot='',eventMode='',scope='',busy=false,replaced=false;
  let state='',pct=null,retrySession=null,invitation='';
  const memory=new Map()
@@ -532,7 +533,7 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
    if(identity.role==='participant'){
      const {track,key,label}=identity;
      requireThat(source.indexOf(marker)>=0&&source.indexOf(marker)===source.lastIndexOf(marker));
-     profile=JSON.stringify({track,key,label}).replace(/[<>&\u2028\u2029]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
+     profile=JSON.stringify({track,key,label,city:identity.city,cityScope:identity.cityScope}).replace(/[<>&\u2028\u2029]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
    }else requireThat(!source.includes(marker));
    const nonce=btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(24))));
    const csp=document.querySelector('meta[http-equiv="Content-Security-Policy"]').content.replace("script-src 'unsafe-inline'","script-src 'nonce-"+nonce+"' 'sha256-MMua3W1dKECI3iW/TXB8AayCyTwpaBxvEd2y295S78o=' 'sha256-rvtBmOEhF/J4hx8reJ7ObzGyq7h5ZDjzhxFaDMq8xls='");
@@ -638,6 +639,12 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
      const auth=opened?.manifest?opened:await (await checked({path:'/api/app',token,mobile:true})).json();
      requireThat(match(auth,session)&&active(session,device),'expired');
      const identity={key,role:'participant',track,label:people.get(key).name,shared:true,mode:eventMode};
+     if(identity.role==='participant'){
+       // Use only the verified response for this assignment. Do not keep a roster on the phone.
+       identity.city=identity.mode==='live'&&/^[a-z]{2,24}$/.test(auth.city||'')?auth.city:'';
+       const bytes=new TextEncoder().encode('academy-city-v1|'+token+'|'+identity.track+'|'+identity.key);
+       identity.cityScope=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
+     }
      const source=prepare(await getPayload({...auth,token}),identity);
      requireThat(active(session,device),'expired');
      history.replaceState(null,'',cleanPath());
@@ -689,7 +696,7 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
  }
 function showViewer(root,rows,track,role,label,arabic,onClose){
   'use strict';
-  const order=[0,1,2,3,4,5,7,6,9,8];
+  const order=trackOrder;
   const en=['Line 1','Line 2','Line 3','Line 4','Line 5','Line 6','Pharmacy Rx Line','Specialty','Government','OTC'];
   const ar=['الخط ١','الخط ٢','الخط ٣','الخط ٤','الخط ٥','الخط ٦','خط وصفات الصيدليات','التخصصات','المبيعات الحكومية','الأدوية دون وصفة'];
   const title=n=>(arabic?ar:en)[n];
@@ -888,7 +895,8 @@ function showViewer(root,rows,track,role,label,arabic,onClose){
  }
  el('inviteInput').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();el('openLink').click()}}
 
- team.onchange=()=>{announce();if(team.value==='8'&&role==='participant'){role='guest';fields()}else names()};
+ // A read-only team is a temporary view. Preserve the selected role on team changes.
+ team.onchange=()=>{announce();names()};
  nameField.onchange=()=>{announce();ready()};
  form.onsubmit=event=>{event.preventDefault();void run()};
  el('retry').onclick=()=>retrySession?void run(retrySession):void init();
