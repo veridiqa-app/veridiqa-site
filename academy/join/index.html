@@ -443,19 +443,21 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
    addEventListener('hashchange',newLink,true);
    addEventListener('popstate',newLink,true);
  }
- async function api(payload,signal){
+ async function api(payload,signal,standard=false){
+   // Only the authenticated, read-only roster can skip an extra browser round trip.
+   const list=!standard&&payload.path==='/api/directory'&&payload.mobile===true;
    const res=await native(endpoint+'?forceFunctionRegion=ap-southeast-2',{method:'POST',credentials:'omit',mode:'cors',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',
-     headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:signal||AbortSignal.timeout(payload.path==='/api/join'?16000:35000)});
+     headers:{'Content-Type':list?'text/plain;charset=UTF-8':'application/json'},body:JSON.stringify(payload),signal:signal||AbortSignal.timeout(payload.path==='/api/join'?16000:35000)});
    return res;
  }
  async function isBound(response){
    if(response.status!==409)return false;
    try{return (await response.clone().json()).error==='DEVICE_BOUND'}catch{return false}
  }
- async function checked(payload,signal){
+ async function checked(payload,signal,standard=false){
    requireThat(current(),'expired');
    let res;
-   try{res=await api(payload,signal)}
+   try{res=await api(payload,signal,standard)}
    catch(err){
      if(navigator.onLine===false)stop('offline');
      if(err?.name==='TypeError')stop('network');
@@ -465,7 +467,7 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
    if(res.status===429)stop('limited');
    if(payload.path==='/api/directory'){
      if(res.status===401||res.status===410)stop('invalid');
-     if([408,502,503,504].includes(res.status))stop('temporary');
+     if([408,415,502,503,504].includes(res.status))stop('temporary');
      if(!res.ok)stop('unavailable');
      return res;
    }
@@ -495,7 +497,7 @@ const teams=[['Line 1','الخط ١'],['Line 2','الخط ٢'],['Line 3','الخ
          count++;pending++;
          if(count===2){clearTimeout(slowTimer);announce('retrying')}
          try{
-           const response=await checked({path:'/api/directory',mobile:true,data:{ticket}},controller.signal);
+           const response=await checked({path:'/api/directory',mobile:true,data:{ticket}},controller.signal,count===2);
            const data=await response.json();
            if(!current())return fail('expired');
            if(!data||!Array.isArray(data.programme)||!data.programme.length)stop('response');

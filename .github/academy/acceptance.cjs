@@ -88,7 +88,7 @@ function gateHarness(steps) {
    native:async (url,opts)=>{
      assert.ok(url.startsWith('https://fixture.invalid?'))
      const payload=JSON.parse(opts.body)
-     calls.push({path:payload.path,signal:opts.signal})
+     calls.push({path:payload.path,signal:opts.signal,type:opts.headers['Content-Type']})
      const step=steps.shift()
      if(step==='drop')throw new TypeError('Fetch failed')
      if(step==='hang')return new Promise(()=>{})
@@ -126,6 +126,17 @@ test('An ordinary directory lookup requires only one call and no delay',async()=
  assert.equal(outcome,'ok')
  assert.equal(clock,0)
  assert.equal(calls.length,1)
+ assert.equal(calls[0].type,'text/plain;charset=UTF-8')
+})
+test('A legacy service can still serve the list and all other calls remain JSON',async()=>{
+ const fallback=await gateHarness([415,200]).run()
+ assert.equal(fallback.outcome,'ok')
+ assert.deepEqual(fallback.calls.map(c=>c.type),['text/plain;charset=UTF-8','application/json'])
+ for(const path of ['/api/join','/api/app','/api/asset','/api/state','/api/respond','/api/logout']){
+   const result=await gateHarness([200]).run(path)
+   assert.equal(result.calls.length,1)
+   assert.equal(result.calls[0].type,'application/json')
+ }
 })
 test('A temporary read failure can recover with just one extra request',async()=>{
  for(const step of ['drop',502,503,504,'hang','body']){
