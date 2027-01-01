@@ -3,6 +3,7 @@
 // Release builds also set ACADEMY_SHELL to the private, digest-checked .gz file.
 // No invitation, API, personal records or browser session required.
 const test=require('node:test')
+require('./branded-route.cjs')
 const assert=require('node:assert/strict')
 const {readFileSync}=require('node:fs')
 const vm=require('node:vm')

@@ -1530,8 +1530,8 @@ function showViewer(root,rows,track,role,label,arabic,onClose){
  el('quick').onclick=()=>{roleSet('guest');viewSessions()}
  async function shareInvite(){
    if(!current()||eventMode!=='live')return
-   const url='https://veridiqa.net/academy/join/#'+invitation
    const a=document.documentElement.lang==='ar'
+   const url='https://veridiqa.net/amarox/academy/'+(a?'?lang=ar':'')+'#'+invitation
    if(navigator.share)try{await navigator.share({title:a?'أكاديمية أماروكس':'Amarox Academy',url});return}catch(e){if(e.name==='AbortError')return}
    try{await navigator.clipboard.writeText(url);alert(a?'تم نسخ رابط الفريق. شاركه مع الزملاء المدعوين فقط.':'Team link copied. Share only with invited colleagues.')}
    catch{prompt(a?'انسخ رابط الفريق للزملاء المدعوين فقط.':'Copy the team link for invited colleagues only.',url)}
@@ -1539,7 +1539,7 @@ function showViewer(root,rows,track,role,label,arabic,onClose){
  el('share').onclick=shareInvite
  function parseInvite(value){
    const s=value.trim().replace(/[\u200B-\u200F\uFEFF]/g,'')
-   const m=s.match(/(?:^|\s)(https:\/\/veridiqa\.net\/academy\/join\/?(?:\?lang=(?:ar|en))?#(?:invite=)?[a-zA-Z0-9_-]{43})(?:$|[\s.,،])/i)
+   const m=s.match(/(?:^|\s)(https:\/\/veridiqa\.net\/(?:academy\/join|amarox\/academy)\/?(?:\?lang=(?:ar|en))?#(?:invite=)?[a-zA-Z0-9_-]{43})(?:$|[\s.,،])/i)
    return m?m[1].split('#')[1].replace(/^invite=/,''):''
  }
  el('openLink').onclick=()=>{

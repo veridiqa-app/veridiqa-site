@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1740"><meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Amarox Academy · Team invitation</title>
+<meta name="description" content="Saudi Amarox · 3–24 January 2027 · Open your private training programme.">
+<meta property="og:title" content="Amarox Academy">
+<meta property="og:site_name" content="Saudi Amarox">
+<meta property="og:description" content="Team invitation · 3–24 January 2027 · Microsoft Teams">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://veridiqa.net/amarox/academy/">
+<meta property="og:image" content="https://veridiqa.net/amarox/academy/academy.jpg">
+<meta property="og:image:alt" content="Amarox Academy · January 2027 team training">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://veridiqa.net/amarox/academy/academy.jpg">
+<link rel="icon" type="image/png" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="Amarox Academy">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#06112b;color:white;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;min-height:100dvh;display:grid;place-items:center;padding:16px}
+main{max-width:620px;width:100%;border-radius:22px;overflow:hidden;background:#0b1740;border:1px solid #223363;box-shadow:0 16px 60px #01081444}img{width:100%;height:auto;display:block}
+section{background:#fff;padding:24px clamp(20px,5vw,40px) 30px;color:#0b1740}
+h1{font-size:24px;margin:0}p{color:#405777;margin:10px 0 20px}a{color:inherit}#open{display:block;font-weight:bold;padding:14px;text-align:center;background:#ffda8f;border-radius:10px;text-decoration:none}
+footer{display:flex;justify-content:space-between;gap:12px;align-items:center;padding-top:16px;font-size:14px}
+button{background:none;border:1px solid #c4d2e4;border-radius:20px;padding:8px 16px;color:#0b1740;cursor:pointer;font:inherit;font-weight:600}
+</style>
+<script>
+(()=>{
+ const token=location.hash.match(/^#(?:invite=)?([a-zA-Z0-9_-]{43})$/)
+ if(location.hash&&location.protocol==='https:'){
+   history.replaceState(null,'',location.pathname+location.search)
+   if(token&&location.origin==='https://veridiqa.net'&&location.pathname==='/amarox/academy/'&&self===top){
+     const lang=new URLSearchParams(location.search).get('lang')
+     location.replace('https://veridiqa.net/academy/join/'+(lang==='ar'||lang==='en'?'?lang='+lang:'')+'#'+token[1])
+   }
+ }
+})()
+</script>
+</head>
+<body><main><img src="academy.jpg" width="1200" height="630" alt="Amarox Academy | 3–24 January 2027 | Microsoft Teams">
+<section><h1>Welcome to Amarox Academy</h1><p id="copy">Use your personal code to see your training schedule and join your sessions.</p>
+<a id="open" href="https://veridiqa.net/academy/live/" rel="noreferrer">Sign in with your personal code</a>
+<footer><a href="https://amarox.com.sa" rel="noreferrer" dir="ltr">amarox.com.sa</a><button type="button" id="lang">العربية</button></footer>
+</section></main>
+<script>
+const $=s=>document.getElementById(s)
+function show(ar){
+ document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr'
+ $('lang').textContent=ar?'English':'العربية'
+ document.querySelector('h1').textContent=ar?'مرحبًا بك في أكاديمية أماروكس':'Welcome to Amarox Academy'
+ $('copy').textContent=ar?'استخدم رمزك الشخصي للاطلاع على جدول التدريب والانضمام إلى جلساتك.':'Use your personal code to see your training schedule and join your sessions.'
+ $('open').href='https://veridiqa.net/academy/live/'+(ar?'?lang=ar':'')
+ $('open').textContent=ar?'الدخول بالرمز الشخصي':'Sign in with your personal code'
+}
+$('lang').onclick=()=>show(document.documentElement.lang!=='ar')
+show(new URLSearchParams(location.search).get('lang')==='ar')
+</script></body></html>
